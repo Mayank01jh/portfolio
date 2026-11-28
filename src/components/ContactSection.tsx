@@ -1,0 +1,230 @@
+"use client";
+
+import React, { useState } from "react";
+import { Briefcase, Code2, Mail, MapPin, Send } from "lucide-react";
+import { siteConfig } from "@/data/site";
+import { RevealBlock } from "./MotionPrimitives";
+
+export function ContactSection() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [honeypot, setHoneypot] = useState("");
+  const [statusMessage, setStatusMessage] = useState<string>(
+    "No backend form service is configured. Submitting opens your default mail client."
+  );
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setErrorMessage(null);
+
+    // Honeypot anti-spam check
+    if (honeypot.trim().length > 0) {
+      return;
+    }
+
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedMessage = message.trim();
+
+    if (trimmedName.length < 2) {
+      setErrorMessage("Please enter your full name (at least 2 characters).");
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setErrorMessage("Please enter a valid email address.");
+      return;
+    }
+
+    if (trimmedMessage.length < 10) {
+      setErrorMessage("Please include a brief message (at least 10 characters).");
+      return;
+    }
+
+    if (!siteConfig.emailVerified) {
+      setStatusMessage(
+        "Placeholder email active (TODO: verify owner email in src/data/site.ts). Draft prepared below."
+      );
+    } else {
+      setStatusMessage("Opening your default mail client with your drafted message.");
+    }
+
+    const subject = encodeURIComponent(
+      `Portfolio Inquiry from ${trimmedName}`
+    );
+    const body = encodeURIComponent(
+      `Name: ${trimmedName}\nEmail: ${trimmedEmail}\n\n${trimmedMessage}`
+    );
+
+    window.location.href = `mailto:${siteConfig.email}?subject=${subject}&body=${body}`;
+  };
+
+  return (
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="mx-auto max-w-[1200px] px-6 py-16 lg:py-24"
+    >
+      <RevealBlock>
+        <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12">
+          <div className="flex flex-col justify-between gap-8 lg:col-span-5">
+            <div className="flex flex-col gap-3">
+              <span className="font-mono text-xs uppercase tracking-wider text-slate">
+                06 / Get in Touch
+              </span>
+              <h2
+                id="contact-heading"
+                className="font-display text-[28px] leading-[1.2] font-semibold tracking-tight text-ink lg:text-[36px]"
+              >
+                Contact
+              </h2>
+              <p className="text-base leading-relaxed text-slate">
+                Open to software engineering and AI/ML internship conversations,
+                technical collaboration, and project feedback.
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-3 rounded-lg border border-border bg-surface-elevated p-6">
+              {siteConfig.emailVerified ? (
+                <a
+                  href={`mailto:${siteConfig.email}`}
+                  className="inline-flex items-center gap-2.5 text-sm font-medium text-ink hover:text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-xs"
+                >
+                  <Mail className="h-4 w-4 text-accent" aria-hidden="true" />
+                  <span>{siteConfig.email}</span>
+                </a>
+              ) : (
+                <div className="inline-flex items-center gap-2.5 text-sm text-slate">
+                  <Mail className="h-4 w-4 text-slate" aria-hidden="true" />
+                  <span>Email: TODO — verify in site config</span>
+                </div>
+              )}
+
+              {siteConfig.githubVerified ? (
+                <a
+                  href={siteConfig.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 text-sm font-medium text-ink hover:text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-xs"
+                >
+                  <Code2 className="h-4 w-4 text-accent" aria-hidden="true" />
+                  <span>GitHub Profile</span>
+                </a>
+              ) : (
+                <div className="inline-flex items-center gap-2.5 text-sm text-slate">
+                  <Code2 className="h-4 w-4 text-slate" aria-hidden="true" />
+                  <span>GitHub: TODO — verify profile URL</span>
+                </div>
+              )}
+
+              {siteConfig.linkedinVerified ? (
+                <a
+                  href={siteConfig.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 text-sm font-medium text-ink hover:text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-xs"
+                >
+                  <Briefcase className="h-4 w-4 text-accent" aria-hidden="true" />
+                  <span>LinkedIn</span>
+                </a>
+              ) : (
+                <div className="inline-flex items-center gap-2.5 text-sm text-slate">
+                  <Briefcase className="h-4 w-4 text-slate" aria-hidden="true" />
+                  <span>LinkedIn: TODO — verify profile URL</span>
+                </div>
+              )}
+
+              <div className="mt-1 inline-flex items-center gap-2 border-t border-border pt-3 font-mono text-xs text-slate">
+                <MapPin className="h-4 w-4" aria-hidden="true" />
+                <span>{siteConfig.location}</span>
+              </div>
+            </div>
+          </div>
+
+          <form
+            onSubmit={handleSubmit}
+            noValidate
+            className="flex flex-col gap-5 rounded-lg border border-border bg-surface-elevated p-6 sm:p-8 lg:col-span-7"
+          >
+            {/* Honeypot field hidden from screen readers and visual users */}
+            <div className="hidden" aria-hidden="true">
+              <label htmlFor="contact-company">Company</label>
+              <input
+                id="contact-company"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+              />
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <label className="flex flex-col gap-1.5">
+                <span className="text-sm font-medium text-ink">Full name</span>
+                <input
+                  type="text"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Your name"
+                  className="w-full rounded-sm border border-border bg-canvas px-4 py-2.5 text-base text-ink placeholder:text-slate focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="text-sm font-medium text-ink">
+                  Email address
+                </span>
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@company.com"
+                  className="w-full rounded-sm border border-border bg-canvas px-4 py-2.5 text-base text-ink placeholder:text-slate focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25"
+                />
+              </label>
+            </div>
+
+            <label className="flex flex-col gap-1.5">
+              <span className="text-sm font-medium text-ink">Message</span>
+              <textarea
+                rows={4}
+                required
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder="Share role details, project context, or a question..."
+                className="w-full rounded-sm border border-border bg-canvas px-4 py-2.5 text-base text-ink placeholder:text-slate focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25"
+              />
+            </label>
+
+            {errorMessage && (
+              <p
+                role="alert"
+                className="rounded-sm border border-warning/30 bg-warning-soft px-3.5 py-2 text-sm text-warning"
+              >
+                {errorMessage}
+              </p>
+            )}
+
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <p aria-live="polite" className="font-mono text-xs text-slate">
+                {statusMessage}
+              </p>
+              <button
+                type="submit"
+                className="inline-flex shrink-0 items-center gap-2 rounded-sm bg-accent px-6 py-3 text-[15px] font-semibold text-ink transition-colors duration-200 hover:bg-ink hover:text-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated"
+              >
+                <span>Draft Email</span>
+                <Send className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+          </form>
+        </div>
+      </RevealBlock>
+    </section>
+  );
+}
