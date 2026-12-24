@@ -34,7 +34,7 @@ export default function ResumePage() {
             <a
               href={siteConfig.resumePdfPath}
               download
-              className="inline-flex items-center gap-2 rounded-sm bg-accent px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="inline-flex items-center gap-2 rounded-sm bg-accent px-4 py-2 text-sm font-semibold text-surface-elevated transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
               <span>Download Resume PDF</span>

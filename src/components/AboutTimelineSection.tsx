@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { siteConfig } from "@/data/site";
 import { experiences } from "@/data/experience";
 import { educationList } from "@/data/education";
@@ -20,8 +21,8 @@ export function AboutTimelineSection() {
     >
       <RevealBlock>
         <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12">
-          {/* Left Column: About & Focus */}
-          <div className="flex flex-col justify-between gap-8 lg:col-span-5">
+          {/* Left Column: About, Portraits & Focus */}
+          <div className="flex flex-col justify-between gap-6 lg:col-span-5">
             <div className="flex flex-col gap-4">
               <span className="font-mono text-xs uppercase tracking-wider text-slate">
                 01 / Profile
@@ -44,6 +45,28 @@ export function AboutTimelineSection() {
                     {area}
                   </span>
                 ))}
+              </div>
+            </div>
+
+            {/* Editorial Portrait Pair */}
+            <div className="grid grid-cols-2 gap-3">
+              <div className="group relative aspect-[3/2] overflow-hidden rounded-lg border border-border bg-surface-elevated">
+                <Image
+                  src="/images/portrait-table.jpg"
+                  alt="Illustrated portrait of Mayank Jhajharia seated at a courtyard table"
+                  fill
+                  sizes="(max-width: 1024px) 50vw, 240px"
+                  className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              </div>
+              <div className="group relative aspect-[3/2] overflow-hidden rounded-lg border border-border bg-surface-elevated">
+                <Image
+                  src="/images/portrait-courtyard.jpg"
+                  alt="Illustrated architectural courtyard with Mayank Jhajharia under a scalloped arch"
+                  fill
+                  sizes="(max-width: 1024px) 50vw, 240px"
+                  className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
               </div>
             </div>
 
@@ -93,19 +116,9 @@ export function AboutTimelineSection() {
                           {exp.organization} · {exp.location}
                         </p>
                       </div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded-full border border-border bg-surface px-2.5 py-0.5 font-mono text-xs text-ink">
-                          {exp.start}
-                        </span>
-                        {exp.needsVerification && (
-                          <span
-                            title={exp.verificationNote}
-                            className="rounded-full bg-warning-soft px-2.5 py-0.5 font-mono text-[11px] font-medium text-warning"
-                          >
-                            Verify dates
-                          </span>
-                        )}
-                      </div>
+                      <span className="rounded-full border border-border bg-surface px-2.5 py-0.5 font-mono text-xs text-ink">
+                        {exp.start}
+                      </span>
                     </header>
                     <ul className="flex list-disc flex-col gap-1.5 pl-5 text-sm leading-relaxed text-slate sm:text-base">
                       {exp.description.map((bullet, idx) => (

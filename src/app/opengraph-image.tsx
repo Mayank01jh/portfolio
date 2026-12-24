@@ -15,8 +15,8 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#D6D2CB",
-          color: "#080808",
+          backgroundColor: "#F3ECE0",
+          color: "#1C1716",
           padding: "64px",
           fontFamily: "sans-serif",
         }}
@@ -26,11 +26,11 @@ export default function OpenGraphImage() {
             style={{
               width: "14px",
               height: "14px",
-              backgroundColor: "#D9FF36",
+              backgroundColor: "#5C141E",
               borderRadius: "3px",
             }}
           />
-          <span style={{ fontSize: "22px", color: "#59554E" }}>
+          <span style={{ fontSize: "22px", color: "#645750" }}>
             PORTFOLIO // 2026
           </span>
         </div>
@@ -39,7 +39,7 @@ export default function OpenGraphImage() {
           <h1 style={{ fontSize: "72px", fontWeight: 700, margin: 0 }}>
             Mayank Jhajharia
           </h1>
-          <p style={{ fontSize: "30px", color: "#59554E", margin: 0 }}>
+          <p style={{ fontSize: "30px", color: "#645750", margin: 0 }}>
             B.Tech CSE (AI &amp; ML) · IILM University, Gurugram
           </p>
         </div>
@@ -48,17 +48,17 @@ export default function OpenGraphImage() {
           style={{
             display: "flex",
             justifyContent: "space-between",
-            borderTop: "2px solid #B5B0A6",
+            borderTop: "2px solid #D5C7B4",
             paddingTop: "24px",
             fontSize: "22px",
-            color: "#080808",
+            color: "#1C1716",
           }}
         >
           <span>Software Systems · AI/ML · Full-Stack Engineering</span>
           <span
             style={{
-              backgroundColor: "#D9FF36",
-              color: "#080808",
+              backgroundColor: "#5C141E",
+              color: "#FAF5EC",
               padding: "4px 12px",
               borderRadius: "4px",
             }}

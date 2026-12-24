@@ -216,7 +216,7 @@ export function ContactSection() {
               </p>
               <button
                 type="submit"
-                className="inline-flex shrink-0 items-center gap-2 rounded-sm bg-accent px-6 py-3 text-[15px] font-semibold text-ink transition-colors duration-200 hover:bg-ink hover:text-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated"
+                className="inline-flex shrink-0 items-center gap-2 rounded-sm bg-accent px-6 py-3 text-[15px] font-semibold text-surface-elevated transition-colors duration-200 hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated"
               >
                 <span>Draft Email</span>
                 <Send className="h-4 w-4" aria-hidden="true" />

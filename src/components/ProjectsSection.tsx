@@ -71,7 +71,7 @@ function ProjectPreviewHeader({ project }: { project: Project }) {
         <div className="rounded-xs bg-ink px-2.5 py-2 font-mono text-[11px] text-canvas">
           {project.visibility === "private" ? "Private" : "Public"}
         </div>
-        <div className="rounded-xs bg-accent px-2.5 py-2 font-mono text-[11px] font-medium text-ink">
+        <div className="rounded-xs bg-accent px-2.5 py-2 font-mono text-[11px] font-medium text-surface-elevated">
           {project.needsVerification ? "Verify" : "Verified"}
         </div>
       </div>

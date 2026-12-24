@@ -2,22 +2,22 @@
 
 :root {
   color-scheme: light;
-  --color-canvas: #D6D2CB;
-  --color-surface: #CBC7BF;
-  --color-surface-elevated: #E8E5DF;
-  --color-surface-muted: #BFBBB2;
-  --color-ink: #080808;
-  --color-ink-muted: #3D3A35;
-  --color-slate: #59554E;
-  --color-accent: #D9FF36;
-  --color-accent-hover: #C8F020;
-  --color-accent-soft: #EEFF9E;
-  --color-border: #B5B0A6;
-  --color-border-strong: #080808;
-  --color-success: #157F52;
-  --color-success-soft: #E7F5EE;
-  --color-warning: #9A5B13;
-  --color-warning-soft: #FEF5E7;
+  --color-canvas: #F3ECE0;
+  --color-surface: #EAE0D0;
+  --color-surface-elevated: #FAF5EC;
+  --color-surface-muted: #DFD3C0;
+  --color-ink: #1C1716;
+  --color-ink-muted: #3A302C;
+  --color-slate: #645750;
+  --color-accent: #5C141E;
+  --color-accent-hover: #7A1C29;
+  --color-accent-soft: #F3DFE2;
+  --color-border: #D5C7B4;
+  --color-border-strong: #1C1716;
+  --color-success: #1E6B47;
+  --color-success-soft: #E5F2EB;
+  --color-warning: #8D4F12;
+  --color-warning-soft: #FBF0E1;
 }
 
 @theme inline {

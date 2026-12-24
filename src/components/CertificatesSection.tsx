@@ -81,7 +81,7 @@ export function CertificatesSection() {
                     <span className="rounded-xs border border-border bg-surface px-2 py-0.5 font-mono text-[10px] uppercase text-ink">
                       {typeLabels[cert.type]}
                     </span>
-                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-xs bg-accent text-ink transition-transform duration-200 group-hover:scale-105">
+                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-xs bg-accent text-surface-elevated transition-transform duration-200 group-hover:scale-105">
                       <Award className="h-4 w-4" aria-hidden="true" />
                     </span>
                   </div>
@@ -133,7 +133,7 @@ export function CertificatesSection() {
             >
               <header className="flex items-start justify-between gap-4 border-b border-border p-5">
                 <div>
-                  <span className="inline-block rounded-xs bg-accent px-2 py-0.5 font-mono text-xs font-medium uppercase text-ink">
+                  <span className="inline-block rounded-xs bg-accent px-2 py-0.5 font-mono text-xs font-medium uppercase text-surface-elevated">
                     {typeLabels[selectedCert.type]}
                   </span>
                   <h3
@@ -179,7 +179,7 @@ export function CertificatesSection() {
                     <a
                       href={selectedCert.pdfUrl}
                       download
-                      className="inline-flex items-center gap-1.5 rounded-sm bg-accent px-3.5 py-2 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                      className="inline-flex items-center gap-1.5 rounded-sm bg-accent px-3.5 py-2 text-sm font-semibold text-surface-elevated transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                     >
                       <Download className="h-4 w-4" aria-hidden="true" />
                       <span>Download PDF</span>
