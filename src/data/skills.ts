@@ -18,14 +18,14 @@ export const skillGroups: SkillGroup[] = [
     items: [
       { name: "Next.js (App Router)", sourceNote: "Resume-listed", projectCategory: "web" },
       { name: "Responsive Web Design", sourceNote: "Project-observed", projectCategory: "web" },
-      { name: "Accessible Semantics", sourceNote: "Coursework / verify", projectCategory: "web" },
+      { name: "Accessible Semantics", sourceNote: "Coursework", projectCategory: "web" },
     ],
   },
   {
     id: "ai-ml",
     title: "AI & ML",
     items: [
-      { name: "AI / ML Fundamentals", sourceNote: "Coursework / verify", projectCategory: "ai-ml" },
+      { name: "AI / ML Fundamentals", sourceNote: "Coursework", projectCategory: "ai-ml" },
       { name: "Document & Label Parsing", sourceNote: "Project-observed", projectCategory: "ai-ml" },
       { name: "Structured Matching Workflows", sourceNote: "Project-observed", projectCategory: "ai-ml" },
     ],

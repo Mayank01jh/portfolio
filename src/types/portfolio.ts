@@ -90,7 +90,7 @@ export interface SkillGroup {
   title: string;
   items: {
     name: string;
-    sourceNote: "Resume-listed" | "Project-observed" | "Coursework / verify";
+    sourceNote: "Resume-listed" | "Project-observed" | "Coursework";
     projectCategory?: ProjectCategory;
   }[];
 }

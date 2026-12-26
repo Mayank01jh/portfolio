@@ -74,32 +74,31 @@ export function ContactSection() {
           alt=""
           fill
           sizes="100vw"
-          className="object-cover object-[center_14%]"
+          className="object-cover object-[75%_18%]"
         />
-        <div className="absolute inset-0 bg-ink/30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/55 via-ink/25 to-transparent" />
       </div>
 
-      <div className="relative mx-auto max-w-[1200px] px-6 pt-64 pb-12 lg:pt-80 lg:pb-16">
+      <div className="relative mx-auto max-w-[1380px] px-6 py-14 lg:py-20">
         <RevealBlock>
-          <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
-            <div className="flex flex-col justify-between gap-5 lg:col-span-5">
-              <div className="flex flex-col gap-2.5 rounded-xl border border-surface-elevated/55 bg-surface-elevated/62 p-5 shadow-md backdrop-blur-md">
-                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
-                  06 / Get in Touch
-                </span>
-                <h2
-                  id="contact-heading"
-                  className="font-display text-2xl leading-[1.15] font-bold tracking-tight text-ink sm:text-[30px]"
-                >
-                  Contact
-                </h2>
-                <p className="text-sm leading-relaxed text-ink">
-                  Open to software engineering and AI/ML internship conversations,
-                  technical collaboration, and project feedback.
-                </p>
-              </div>
+          <div className="flex w-full flex-col gap-5 lg:max-w-[620px]">
+            <div className="flex flex-col gap-2.5 rounded-xl border border-surface-elevated/60 bg-surface-elevated/68 p-5 shadow-md backdrop-blur-md">
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
+                06 / Get in Touch
+              </span>
+              <h2
+                id="contact-heading"
+                className="font-display text-2xl leading-[1.15] font-bold tracking-tight text-ink sm:text-[30px]"
+              >
+                Contact
+              </h2>
+              <p className="text-sm leading-relaxed text-ink">
+                Open to software engineering and AI/ML internship conversations,
+                technical collaboration, and project feedback.
+              </p>
+            </div>
 
-              <div className="flex flex-col gap-3 rounded-xl border border-surface-elevated/55 bg-surface-elevated/62 p-5 shadow-md backdrop-blur-md">
+            <div className="flex flex-col gap-3 rounded-xl border border-surface-elevated/60 bg-surface-elevated/68 p-5 shadow-md backdrop-blur-md">
               {siteConfig.emailVerified ? (
                 <a
                   href={`mailto:${siteConfig.email}`}
@@ -159,7 +158,7 @@ export function ContactSection() {
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="flex flex-col gap-5 rounded-xl border border-surface-elevated/55 bg-surface-elevated/65 p-6 shadow-lg backdrop-blur-md sm:p-8 lg:col-span-7"
+            className="flex flex-col gap-4 rounded-xl border border-surface-elevated/60 bg-surface-elevated/68 p-5 shadow-lg backdrop-blur-md sm:p-6"
           >
             {/* Honeypot field hidden from screen readers and visual users */}
             <div className="hidden" aria-hidden="true">
@@ -243,7 +242,6 @@ export function ContactSection() {
               </button>
             </div>
           </form>
-          </div>
         </RevealBlock>
       </div>
     </section>
