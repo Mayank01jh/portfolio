@@ -102,9 +102,21 @@ export function ProjectsSection() {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="mx-auto max-w-[1200px] border-b border-border px-6 py-16 lg:py-24"
+      className="relative overflow-hidden border-b border-border"
     >
-      <RevealBlock>
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <Image
+          src="/images/scene-lakefront-dusk.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-canvas/75 backdrop-blur-[2px]" />
+      </div>
+
+      <div className="relative mx-auto max-w-[1200px] px-6 py-16 lg:py-24">
+        <RevealBlock>
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
           <div className="flex flex-col gap-1.5">
             <span className="font-mono text-xs uppercase tracking-wider text-slate">
@@ -191,7 +203,7 @@ export function ProjectsSection() {
                     delay: prefersReduced ? 0 : index * 0.04,
                     ease: [0.16, 1, 0.3, 1],
                   }}
-                  className="group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-surface-elevated transition-all duration-200 hover:-translate-y-1 hover:border-border-strong"
+                  className="group flex h-full flex-col overflow-hidden rounded-lg border border-surface-elevated/75 bg-surface-elevated/88 shadow-md backdrop-blur-md transition-all duration-200 hover:-translate-y-1 hover:border-border-strong"
                 >
                   <ProjectPreviewHeader project={project} />
 
@@ -262,7 +274,7 @@ export function ProjectsSection() {
         )}
 
         {/* Secondary Repository Archive */}
-        <div className="mt-10 overflow-hidden rounded-lg border border-border bg-surface-elevated">
+        <div className="mt-10 overflow-hidden rounded-lg border border-surface-elevated/75 bg-surface-elevated/88 shadow-md backdrop-blur-md">
           <button
             type="button"
             aria-expanded={showArchive}
@@ -353,6 +365,7 @@ export function ProjectsSection() {
           </AnimatePresence>
         </div>
       </RevealBlock>
+      </div>
     </section>
   );
 }

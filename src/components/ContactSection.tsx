@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { Briefcase, Code2, Mail, MapPin, Send } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { RevealBlock } from "./MotionPrimitives";
@@ -65,28 +66,40 @@ export function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="mx-auto max-w-[1200px] px-6 py-16 lg:py-24"
+      className="relative overflow-hidden"
     >
-      <RevealBlock>
-        <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12">
-          <div className="flex flex-col justify-between gap-8 lg:col-span-5">
-            <div className="flex flex-col gap-3">
-              <span className="font-mono text-xs uppercase tracking-wider text-slate">
-                06 / Get in Touch
-              </span>
-              <h2
-                id="contact-heading"
-                className="font-display text-[28px] leading-[1.2] font-semibold tracking-tight text-ink lg:text-[36px]"
-              >
-                Contact
-              </h2>
-              <p className="text-base leading-relaxed text-slate">
-                Open to software engineering and AI/ML internship conversations,
-                technical collaboration, and project feedback.
-              </p>
-            </div>
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <Image
+          src="/images/portrait-table.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-canvas/55" />
+      </div>
 
-            <div className="flex flex-col gap-3 rounded-lg border border-border bg-surface-elevated p-6">
+      <div className="relative mx-auto max-w-[1200px] px-6 py-16 lg:py-24">
+        <RevealBlock>
+          <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12">
+            <div className="flex flex-col justify-between gap-6 lg:col-span-5">
+              <div className="flex flex-col gap-3 rounded-xl border border-surface-elevated/75 bg-surface-elevated/86 p-6 shadow-md backdrop-blur-md">
+                <span className="font-mono text-xs uppercase tracking-wider text-slate">
+                  06 / Get in Touch
+                </span>
+                <h2
+                  id="contact-heading"
+                  className="font-display text-[28px] leading-[1.2] font-semibold tracking-tight text-ink lg:text-[36px]"
+                >
+                  Contact
+                </h2>
+                <p className="text-base leading-relaxed text-ink-muted">
+                  Open to software engineering and AI/ML internship conversations,
+                  technical collaboration, and project feedback.
+                </p>
+              </div>
+
+              <div className="flex flex-col gap-3 rounded-xl border border-surface-elevated/75 bg-surface-elevated/86 p-6 shadow-md backdrop-blur-md">
               {siteConfig.emailVerified ? (
                 <a
                   href={`mailto:${siteConfig.email}`}
@@ -146,7 +159,7 @@ export function ContactSection() {
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="flex flex-col gap-5 rounded-lg border border-border bg-surface-elevated p-6 sm:p-8 lg:col-span-7"
+            className="flex flex-col gap-5 rounded-xl border border-surface-elevated/75 bg-surface-elevated/88 p-6 shadow-lg backdrop-blur-md sm:p-8 lg:col-span-7"
           >
             {/* Honeypot field hidden from screen readers and visual users */}
             <div className="hidden" aria-hidden="true">
@@ -223,8 +236,9 @@ export function ContactSection() {
               </button>
             </div>
           </form>
-        </div>
-      </RevealBlock>
+          </div>
+        </RevealBlock>
+      </div>
     </section>
   );
 }
