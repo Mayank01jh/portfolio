@@ -112,12 +112,12 @@ export function ProjectsSection() {
           sizes="100vw"
           className="object-cover object-center"
         />
-        <div className="absolute inset-0 bg-canvas/75 backdrop-blur-[2px]" />
+        <div className="absolute inset-0 bg-ink/55 backdrop-blur-[1px]" />
       </div>
 
       <div className="relative mx-auto max-w-[1200px] px-6 py-16 lg:py-24">
         <RevealBlock>
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-6 rounded-xl border border-surface-elevated/70 bg-surface-elevated/85 p-6 shadow-md backdrop-blur-md">
           <div className="flex flex-col gap-1.5">
             <span className="font-mono text-xs uppercase tracking-wider text-slate">
               03 / Selected Work

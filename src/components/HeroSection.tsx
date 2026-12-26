@@ -14,7 +14,7 @@ export function HeroSection({ featuredCount }: { featuredCount: number }) {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden border-b border-border"
+      className="relative flex min-h-[640px] items-end overflow-hidden border-b border-border lg:min-h-[720px]"
     >
       {/* Full-bleed illustrated mountain & river portrait background */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
@@ -24,12 +24,12 @@ export function HeroSection({ featuredCount }: { featuredCount: number }) {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center"
+          className="object-cover object-[center_14%]"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-canvas/85 via-canvas/45 to-canvas/25" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/35 to-ink/20" />
       </div>
 
-      <div className="relative mx-auto max-w-[1200px] px-6 py-16 lg:py-24">
+      <div className="relative mx-auto w-full max-w-[1200px] px-6 pt-44 pb-12 lg:pt-56 lg:pb-14">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left Frosted Glassmorphism Hero Card */}
           <div className="lg:col-span-7">

@@ -54,7 +54,7 @@ export function CertificatesSection() {
           sizes="100vw"
           className="object-cover object-center"
         />
-        <div className="absolute inset-0 bg-ink/45" />
+        <div className="absolute inset-0 bg-ink/55" />
       </div>
 
       <div className="relative mx-auto max-w-[1200px] px-6 py-16 lg:py-24">

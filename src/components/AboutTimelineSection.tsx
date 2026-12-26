@@ -32,12 +32,12 @@ export function AboutTimelineSection() {
                 alt=""
                 fill
                 sizes="(max-width: 1024px) 100vw, 480px"
-                className="object-cover object-center"
+                className="object-cover object-top"
               />
-              <div className="absolute inset-0 bg-canvas/35" />
+              <div className="absolute inset-0 bg-ink/45" />
             </div>
 
-            <div className="relative flex h-full flex-col justify-between gap-6 p-6">
+            <div className="relative flex h-full flex-col justify-between gap-6 p-6 pt-28 sm:pt-36">
               <div className="flex flex-col gap-4 rounded-lg border border-surface-elevated/70 bg-surface-elevated/85 p-6 shadow-md backdrop-blur-md">
                 <span className="font-mono text-xs uppercase tracking-wider text-slate">
                   01 / Profile
@@ -96,7 +96,7 @@ export function AboutTimelineSection() {
                 sizes="(max-width: 1024px) 100vw, 680px"
                 className="object-cover object-center"
               />
-              <div className="absolute inset-0 bg-ink/45" />
+              <div className="absolute inset-0 bg-ink/55" />
             </div>
 
             <div className="relative flex h-full flex-col gap-6 p-6 sm:p-8">

@@ -74,12 +74,12 @@ export function ContactSection() {
           alt=""
           fill
           sizes="100vw"
-          className="object-cover object-center"
+          className="object-cover object-[center_22%]"
         />
-        <div className="absolute inset-0 bg-canvas/55" />
+        <div className="absolute inset-0 bg-ink/50" />
       </div>
 
-      <div className="relative mx-auto max-w-[1200px] px-6 py-16 lg:py-24">
+      <div className="relative mx-auto max-w-[1200px] px-6 pt-24 pb-16 lg:pt-32 lg:pb-24">
         <RevealBlock>
           <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12">
             <div className="flex flex-col justify-between gap-6 lg:col-span-5">

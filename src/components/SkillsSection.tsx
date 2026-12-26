@@ -18,12 +18,12 @@ export function SkillsSection() {
           alt=""
           fill
           sizes="100vw"
-          className="object-cover object-center"
+          className="object-cover object-[center_20%]"
         />
-        <div className="absolute inset-0 bg-canvas/65" />
+        <div className="absolute inset-0 bg-ink/50" />
       </div>
 
-      <div className="relative mx-auto max-w-[1200px] px-6 py-16 lg:py-24">
+      <div className="relative mx-auto max-w-[1200px] px-6 pt-28 pb-16 lg:pt-36 lg:pb-24">
         <RevealBlock>
           <div className="mb-10 inline-flex flex-col gap-2 rounded-xl border border-surface-elevated/75 bg-surface-elevated/85 px-6 py-5 shadow-md backdrop-blur-md">
             <span className="font-mono text-xs uppercase tracking-wider text-slate">
