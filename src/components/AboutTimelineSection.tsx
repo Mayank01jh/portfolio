@@ -17,9 +17,21 @@ export function AboutTimelineSection() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="mx-auto max-w-[1200px] border-b border-border px-6 py-12 lg:py-16"
+      className="relative overflow-hidden border-b border-border"
     >
-      <RevealBlock>
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <Image
+          src="/images/scene-lakefront-night.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-ink/65" />
+      </div>
+
+      <div className="relative mx-auto max-w-[1200px] px-6 py-12 lg:py-16">
+        <RevealBlock>
         <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
           {/* Left Column: Courtyard Artwork Background + Frosted Profile Glass */}
           <div className="relative overflow-hidden rounded-xl border border-border lg:col-span-5">
@@ -169,6 +181,7 @@ export function AboutTimelineSection() {
           </div>
         </div>
       </RevealBlock>
+      </div>
     </section>
   );
 }
