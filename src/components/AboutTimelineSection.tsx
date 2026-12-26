@@ -32,14 +32,14 @@ export function AboutTimelineSection() {
                 alt=""
                 fill
                 sizes="(max-width: 1024px) 100vw, 480px"
-                className="object-cover object-top"
+                className="object-cover object-[center_58%]"
               />
-              <div className="absolute inset-0 bg-ink/45" />
+              <div className="absolute inset-0 bg-ink/25" />
             </div>
 
-            <div className="relative flex h-full flex-col justify-between gap-4 p-5 pt-28 sm:pt-32">
-              <div className="flex flex-col gap-3 rounded-lg border border-surface-elevated/70 bg-surface-elevated/88 p-5 shadow-md backdrop-blur-md">
-                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-slate">
+            <div className="relative flex h-full flex-col justify-between gap-28 p-5 sm:gap-36">
+              <div className="flex flex-col gap-3 rounded-lg border border-surface-elevated/55 bg-surface-elevated/62 p-5 shadow-md backdrop-blur-md">
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
                   01 / Profile
                 </span>
                 <h2
@@ -48,14 +48,14 @@ export function AboutTimelineSection() {
                 >
                   About
                 </h2>
-                <p className="text-sm leading-relaxed text-ink-muted sm:text-[15px]">
+                <p className="text-sm leading-relaxed text-ink sm:text-[15px]">
                   {siteConfig.aboutParagraph}
                 </p>
                 <div className="flex flex-wrap gap-1.5 pt-1">
                   {siteConfig.focusAreas.map((area) => (
                     <span
                       key={area}
-                      className="rounded-xs border border-border bg-surface/90 px-2.5 py-1 font-mono text-[11px] text-ink"
+                      className="rounded-xs border border-surface-elevated/60 bg-surface/65 px-2.5 py-1 font-mono text-[11px] text-ink backdrop-blur-xs"
                     >
                       {area}
                     </span>
@@ -63,9 +63,9 @@ export function AboutTimelineSection() {
                 </div>
               </div>
 
-              <div className="flex flex-col gap-2 rounded-lg border border-surface-elevated/70 bg-surface-elevated/88 p-5 shadow-md backdrop-blur-md">
-                <div className="flex items-center justify-between border-b border-border/80 pb-2">
-                  <span className="font-mono text-[11px] tracking-wider text-slate">
+              <div className="flex flex-col gap-2 rounded-lg border border-surface-elevated/55 bg-surface-elevated/62 p-5 shadow-md backdrop-blur-md">
+                <div className="flex items-center justify-between border-b border-border/60 pb-2">
+                  <span className="font-mono text-[11px] tracking-wider text-ink-muted">
                     CURRENTLY EXPLORING
                   </span>
                   <span
@@ -73,7 +73,7 @@ export function AboutTimelineSection() {
                     aria-hidden="true"
                   />
                 </div>
-                <p className="text-sm leading-relaxed text-ink-muted">
+                <p className="text-sm leading-relaxed text-ink">
                   {siteConfig.currentlyExploring}
                 </p>
               </div>
@@ -100,8 +100,8 @@ export function AboutTimelineSection() {
             </div>
 
             <div className="relative flex h-full flex-col gap-4 p-5 sm:p-6">
-              <div className="inline-flex w-fit flex-col gap-1 rounded-lg border border-surface-elevated/70 bg-surface-elevated/88 px-4 py-3 shadow-sm backdrop-blur-md">
-                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-slate">
+              <div className="inline-flex w-fit flex-col gap-1 rounded-lg border border-surface-elevated/55 bg-surface-elevated/62 px-4 py-3 shadow-sm backdrop-blur-md">
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
                   02 / Timeline
                 </span>
                 <h2 className="font-display text-2xl leading-[1.15] font-bold tracking-tight text-ink sm:text-[28px]">
@@ -114,7 +114,7 @@ export function AboutTimelineSection() {
 
                 {experiences.map((exp) => (
                   <StaggerItem key={exp.id}>
-                    <article className="relative flex flex-col gap-2.5 rounded-lg border border-surface-elevated/70 bg-surface-elevated/90 p-5 shadow-md backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-surface-elevated">
+                    <article className="relative flex flex-col gap-2.5 rounded-lg border border-surface-elevated/55 bg-surface-elevated/65 p-5 shadow-md backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-surface-elevated">
                       <span
                         className="absolute -left-[29px] top-6 h-2.5 w-2.5 rounded-full bg-accent ring-4 ring-surface-elevated"
                         aria-hidden="true"
@@ -128,11 +128,11 @@ export function AboutTimelineSection() {
                             {exp.organization} · {exp.location}
                           </p>
                         </div>
-                        <span className="rounded-full border border-border bg-surface/90 px-2.5 py-0.5 font-mono text-[11px] text-ink">
+                        <span className="rounded-full border border-surface-elevated/60 bg-surface/65 px-2.5 py-0.5 font-mono text-[11px] text-ink">
                           {exp.start}
                         </span>
                       </header>
-                      <ul className="flex list-disc flex-col gap-1 pl-5 text-sm leading-relaxed text-ink-muted">
+                      <ul className="flex list-disc flex-col gap-1 pl-5 text-sm leading-relaxed text-ink">
                         {exp.description.map((bullet, idx) => (
                           <li key={idx}>{bullet}</li>
                         ))}
@@ -143,7 +143,7 @@ export function AboutTimelineSection() {
 
                 {educationList.map((edu, index) => (
                   <StaggerItem key={edu.id}>
-                    <article className="relative flex flex-col gap-1 rounded-lg border border-surface-elevated/70 bg-surface-elevated/90 p-5 shadow-md backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-surface-elevated">
+                    <article className="relative flex flex-col gap-1 rounded-lg border border-surface-elevated/55 bg-surface-elevated/65 p-5 shadow-md backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-surface-elevated">
                       <span
                         className={`absolute -left-[29px] top-6 h-2.5 w-2.5 rounded-full ring-4 ring-surface-elevated ${
                           index === 0 ? "bg-ink" : "bg-slate"

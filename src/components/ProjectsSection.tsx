@@ -112,12 +112,12 @@ export function ProjectsSection() {
           sizes="100vw"
           className="object-cover object-center"
         />
-        <div className="absolute inset-0 bg-ink/55 backdrop-blur-[1px]" />
+        <div className="absolute inset-0 bg-ink/35" />
       </div>
 
       <div className="relative mx-auto max-w-[1200px] px-6 py-12 lg:py-16">
         <RevealBlock>
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-5 rounded-xl border border-surface-elevated/70 bg-surface-elevated/88 p-5 shadow-md backdrop-blur-md">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-5 rounded-xl border border-surface-elevated/55 bg-surface-elevated/62 p-5 shadow-md backdrop-blur-md">
           <div className="flex flex-col gap-1">
             <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-slate">
               03 / Selected Work
@@ -203,7 +203,7 @@ export function ProjectsSection() {
                     delay: prefersReduced ? 0 : index * 0.04,
                     ease: [0.16, 1, 0.3, 1],
                   }}
-                  className="group flex h-full flex-col overflow-hidden rounded-lg border border-surface-elevated/75 bg-surface-elevated/88 shadow-md backdrop-blur-md transition-all duration-200 hover:-translate-y-1 hover:border-border-strong"
+                  className="group flex h-full flex-col overflow-hidden rounded-lg border border-surface-elevated/55 bg-surface-elevated/65 shadow-md backdrop-blur-md transition-all duration-200 hover:-translate-y-1 hover:border-border-strong"
                 >
                   <ProjectPreviewHeader project={project} />
 
@@ -274,7 +274,7 @@ export function ProjectsSection() {
         )}
 
         {/* Secondary Repository Archive */}
-        <div className="mt-10 overflow-hidden rounded-lg border border-surface-elevated/75 bg-surface-elevated/88 shadow-md backdrop-blur-md">
+        <div className="mt-10 overflow-hidden rounded-lg border border-surface-elevated/55 bg-surface-elevated/65 shadow-md backdrop-blur-md">
           <button
             type="button"
             aria-expanded={showArchive}

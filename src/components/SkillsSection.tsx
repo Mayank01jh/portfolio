@@ -18,15 +18,15 @@ export function SkillsSection() {
           alt=""
           fill
           sizes="100vw"
-          className="object-cover object-[center_20%]"
+          className="object-cover object-[center_14%]"
         />
-        <div className="absolute inset-0 bg-ink/50" />
+        <div className="absolute inset-0 bg-ink/30" />
       </div>
 
-      <div className="relative mx-auto max-w-[1200px] px-6 pt-28 pb-12 lg:pt-36 lg:pb-16">
+      <div className="relative mx-auto max-w-[1200px] px-6 pt-64 pb-12 lg:pt-80 lg:pb-16">
         <RevealBlock>
-          <div className="mb-8 inline-flex flex-col gap-1.5 rounded-xl border border-surface-elevated/75 bg-surface-elevated/88 px-5 py-4 shadow-md backdrop-blur-md">
-            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-slate">
+          <div className="mb-6 inline-flex flex-col gap-1.5 rounded-xl border border-surface-elevated/55 bg-surface-elevated/62 px-5 py-4 shadow-md backdrop-blur-md">
+            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
               04 / Capabilities
             </span>
             <h2
@@ -35,7 +35,7 @@ export function SkillsSection() {
             >
               Technical Skills
             </h2>
-            <p className="max-w-[60ch] text-sm text-ink-muted">
+            <p className="max-w-[60ch] text-sm text-ink">
               Categorized by resume evidence and observed repository
               languages—without arbitrary proficiency bars.
             </p>
@@ -44,7 +44,7 @@ export function SkillsSection() {
           <StaggerGrid className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 lg:grid-cols-4">
             {skillGroups.map((group) => (
               <StaggerItem key={group.id} className="h-full">
-                <div className="flex h-full flex-col gap-3.5 rounded-xl border border-surface-elevated/75 bg-surface-elevated/88 p-5 shadow-md backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-border-strong">
+                <div className="flex h-full flex-col gap-3.5 rounded-xl border border-surface-elevated/55 bg-surface-elevated/62 p-5 shadow-md backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-border-strong">
                   <h3 className="border-b border-border/80 pb-2 font-display text-base font-semibold text-ink">
                     {group.title}
                   </h3>
