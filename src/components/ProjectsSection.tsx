@@ -115,20 +115,20 @@ export function ProjectsSection() {
         <div className="absolute inset-0 bg-ink/55 backdrop-blur-[1px]" />
       </div>
 
-      <div className="relative mx-auto max-w-[1200px] px-6 py-16 lg:py-24">
+      <div className="relative mx-auto max-w-[1200px] px-6 py-12 lg:py-16">
         <RevealBlock>
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-6 rounded-xl border border-surface-elevated/70 bg-surface-elevated/85 p-6 shadow-md backdrop-blur-md">
-          <div className="flex flex-col gap-1.5">
-            <span className="font-mono text-xs uppercase tracking-wider text-slate">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-5 rounded-xl border border-surface-elevated/70 bg-surface-elevated/88 p-5 shadow-md backdrop-blur-md">
+          <div className="flex flex-col gap-1">
+            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-slate">
               03 / Selected Work
             </span>
             <h2
               id="projects-heading"
-              className="font-display text-[28px] leading-[1.2] font-semibold tracking-tight text-ink lg:text-[36px]"
+              className="font-display text-2xl leading-[1.15] font-bold tracking-tight text-ink sm:text-[30px]"
             >
               Featured Projects
             </h2>
-            <p className="max-w-xl text-sm text-slate sm:text-base">
+            <p className="max-w-xl text-sm text-ink-muted">
               Selected engineering projects and prototypes. Private repositories
               omit source links while keeping public-safe case studies accessible.
             </p>
@@ -207,10 +207,10 @@ export function ProjectsSection() {
                 >
                   <ProjectPreviewHeader project={project} />
 
-                  <div className="flex flex-1 flex-col gap-3 p-6">
-                    <header className="flex flex-col gap-1.5">
+                  <div className="flex flex-1 flex-col gap-2.5 p-5">
+                    <header className="flex flex-col gap-1">
                       <div className="flex items-start justify-between gap-2">
-                        <h3 className="font-display text-xl font-semibold text-ink">
+                        <h3 className="font-display text-lg font-semibold text-ink">
                           {project.name}
                         </h3>
                         <span
@@ -247,7 +247,7 @@ export function ProjectsSection() {
                       </div>
                     </header>
 
-                    <p className="flex-1 text-sm leading-relaxed text-slate sm:text-base">
+                    <p className="flex-1 text-sm leading-relaxed text-ink-muted">
                       {project.summary}
                     </p>
 

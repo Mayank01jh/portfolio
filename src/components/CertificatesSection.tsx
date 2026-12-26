@@ -57,19 +57,19 @@ export function CertificatesSection() {
         <div className="absolute inset-0 bg-ink/55" />
       </div>
 
-      <div className="relative mx-auto max-w-[1200px] px-6 py-16 lg:py-24">
+      <div className="relative mx-auto max-w-[1200px] px-6 py-12 lg:py-16">
         <RevealBlock>
-          <div className="mb-10 inline-flex flex-col gap-2 rounded-xl border border-surface-elevated/75 bg-surface-elevated/88 px-6 py-5 shadow-md backdrop-blur-md">
-          <span className="font-mono text-xs uppercase tracking-wider text-slate">
+          <div className="mb-8 inline-flex flex-col gap-1.5 rounded-xl border border-surface-elevated/75 bg-surface-elevated/88 px-5 py-4 shadow-md backdrop-blur-md">
+          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-slate">
             05 / Credentials
           </span>
           <h2
             id="certificates-heading"
-            className="font-display text-[28px] leading-[1.2] font-semibold tracking-tight text-ink lg:text-[36px]"
+            className="font-display text-2xl leading-[1.15] font-bold tracking-tight text-ink sm:text-[30px]"
           >
             Certificates &amp; Activities
           </h2>
-          <p className="max-w-[65ch] text-sm text-slate sm:text-base">
+          <p className="max-w-[60ch] text-sm text-ink-muted">
             Verified courses, internships, hackathons, and academic activities.
             Select any card to inspect full credential details.
           </p>

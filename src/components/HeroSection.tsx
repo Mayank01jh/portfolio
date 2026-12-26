@@ -14,7 +14,7 @@ export function HeroSection({ featuredCount }: { featuredCount: number }) {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative flex min-h-[640px] items-end overflow-hidden border-b border-border lg:min-h-[720px]"
+      className="relative flex min-h-[600px] items-end overflow-hidden border-b border-border lg:min-h-[660px]"
     >
       {/* Full-bleed illustrated mountain & river portrait background */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
@@ -29,14 +29,14 @@ export function HeroSection({ featuredCount }: { featuredCount: number }) {
         <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/35 to-ink/20" />
       </div>
 
-      <div className="relative mx-auto w-full max-w-[1200px] px-6 pt-44 pb-12 lg:pt-56 lg:pb-14">
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+      <div className="relative mx-auto w-full max-w-[1200px] px-6 pt-48 pb-10 lg:pt-60 lg:pb-12">
+        <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12 lg:gap-8">
           {/* Left Frosted Glassmorphism Hero Card */}
           <div className="lg:col-span-7">
             <HeroStagger delay={0}>
-              <div className="flex flex-col gap-6 rounded-xl border border-surface-elevated/75 bg-surface-elevated/80 p-7 shadow-lg backdrop-blur-md sm:p-9">
+              <div className="flex flex-col gap-4 rounded-xl border border-surface-elevated/75 bg-surface-elevated/84 p-6 shadow-xl backdrop-blur-md sm:p-7">
                 <div>
-                  <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-elevated/90 px-3.5 py-1 font-mono text-xs text-ink">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-elevated/90 px-3 py-1 font-mono text-[11px] tracking-wide text-ink">
                     <span className="relative flex h-2 w-2" aria-hidden="true">
                       {!prefersReduced && (
                         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
@@ -49,20 +49,20 @@ export function HeroSection({ featuredCount }: { featuredCount: number }) {
 
                 <h1
                   id="hero-heading"
-                  className="font-display text-[38px] leading-[1.08] font-bold tracking-tight text-ink sm:text-[52px] lg:text-[62px]"
+                  className="font-display text-[34px] leading-[1.06] font-bold tracking-tight text-ink sm:text-[44px] lg:text-[52px]"
                 >
                   {siteConfig.headline}
                 </h1>
 
-                <p className="max-w-[58ch] text-base leading-[1.65] text-ink-muted sm:text-lg">
+                <p className="max-w-[56ch] text-sm leading-relaxed text-ink-muted sm:text-[15px]">
                   {siteConfig.positioning} Focused on backend architecture,
                   data-parsing workflows, and clean full-stack engineering.
                 </p>
 
-                <div className="flex flex-wrap items-center gap-4 pt-1">
+                <div className="flex flex-wrap items-center gap-3 pt-1">
                   <Link
                     href="/#projects"
-                    className="group inline-flex w-full items-center justify-center gap-2 rounded-sm bg-accent px-6 py-3 text-[15px] font-semibold text-surface-elevated transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas sm:w-auto"
+                    className="group inline-flex w-full items-center justify-center gap-2 rounded-sm bg-accent px-5 py-2.5 text-sm font-semibold text-surface-elevated transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas sm:w-auto"
                   >
                     <span>Explore Projects</span>
                     <ArrowDown
@@ -73,14 +73,14 @@ export function HeroSection({ featuredCount }: { featuredCount: number }) {
 
                   <Link
                     href="/#contact"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-sm border border-border-strong bg-surface-elevated/90 px-6 py-3 text-[15px] font-semibold text-ink transition-all duration-200 hover:-translate-y-0.5 hover:bg-ink hover:text-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas sm:w-auto"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-sm border border-border-strong bg-surface-elevated/90 px-5 py-2.5 text-sm font-semibold text-ink transition-all duration-200 hover:-translate-y-0.5 hover:bg-ink hover:text-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas sm:w-auto"
                   >
                     <span>Contact</span>
                   </Link>
 
                   <Link
                     href="/resume"
-                    className="inline-flex items-center gap-1.5 rounded-xs px-2 py-2 font-mono text-xs font-medium text-ink underline decoration-accent decoration-2 underline-offset-4 transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    className="inline-flex items-center gap-1.5 rounded-xs px-2 py-1.5 font-mono text-xs font-medium text-ink underline decoration-accent decoration-2 underline-offset-4 transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   >
                     <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Resume</span>
@@ -92,26 +92,26 @@ export function HeroSection({ featuredCount }: { featuredCount: number }) {
 
           {/* Right Frosted Glassmorphism Index Card */}
           <HeroStagger delay={0.18} className="lg:col-span-5">
-            <div className="flex flex-col gap-4 rounded-xl border border-surface-elevated/75 bg-surface-elevated/82 p-6 shadow-lg backdrop-blur-md">
-              <div className="flex items-center justify-between border-b border-border/80 pb-3">
-                <span className="font-mono text-xs text-ink-muted">
+            <div className="flex flex-col gap-3 rounded-xl border border-surface-elevated/75 bg-surface-elevated/84 p-5 shadow-xl backdrop-blur-md">
+              <div className="flex items-center justify-between border-b border-border/80 pb-2.5">
+                <span className="font-mono text-[11px] tracking-wider text-ink-muted">
                   SYSTEM_INDEX // 2026
                 </span>
-                <span className="border-b-2 border-accent pb-0.5 font-mono text-xs font-medium text-ink">
+                <span className="border-b-2 border-accent pb-0.5 font-mono text-[11px] font-medium text-ink">
                   GURUGRAM · IN
                 </span>
               </div>
 
-              <div className="grid grid-cols-6 gap-2.5">
+              <div className="grid grid-cols-6 gap-2">
                 <motion.div
                   whileHover={prefersReduced ? undefined : { y: -2 }}
                   transition={{ duration: 0.2 }}
-                  className="col-span-4 flex min-h-[112px] flex-col justify-between rounded-sm bg-accent p-4 text-surface-elevated"
+                  className="col-span-4 flex min-h-[84px] flex-col justify-between rounded-sm bg-accent p-3.5 text-surface-elevated"
                 >
-                  <span className="font-mono text-[11px] tracking-wide text-surface-elevated/80">
+                  <span className="font-mono text-[10px] tracking-wider text-surface-elevated/80">
                     SPECIALIZATION
                   </span>
-                  <span className="font-display text-xl font-semibold">
+                  <span className="font-display text-lg font-semibold leading-tight">
                     AI &amp; ML Systems
                   </span>
                 </motion.div>
@@ -119,9 +119,11 @@ export function HeroSection({ featuredCount }: { featuredCount: number }) {
                 <motion.div
                   whileHover={prefersReduced ? undefined : { y: -2 }}
                   transition={{ duration: 0.2 }}
-                  className="col-span-2 flex min-h-[112px] flex-col justify-between rounded-sm border border-border bg-surface/85 p-4"
+                  className="col-span-2 flex min-h-[84px] flex-col justify-between rounded-sm border border-border bg-surface/85 p-3.5"
                 >
-                  <span className="font-mono text-[11px] text-slate">TERM</span>
+                  <span className="font-mono text-[10px] tracking-wider text-slate">
+                    TERM
+                  </span>
                   <span className="font-mono text-sm font-semibold text-ink">
                     2025–29
                   </span>
@@ -130,9 +132,9 @@ export function HeroSection({ featuredCount }: { featuredCount: number }) {
                 <motion.div
                   whileHover={prefersReduced ? undefined : { y: -2 }}
                   transition={{ duration: 0.2 }}
-                  className="col-span-3 flex min-h-[96px] flex-col justify-between rounded-sm border border-border bg-surface/85 p-4"
+                  className="col-span-3 flex min-h-[76px] flex-col justify-between rounded-sm border border-border bg-surface/85 p-3.5"
                 >
-                  <span className="font-mono text-[11px] text-slate">
+                  <span className="font-mono text-[10px] tracking-wider text-slate">
                     INTERNSHIP
                   </span>
                   <span className="text-sm font-semibold text-ink">
@@ -143,9 +145,9 @@ export function HeroSection({ featuredCount }: { featuredCount: number }) {
                 <motion.div
                   whileHover={prefersReduced ? undefined : { y: -2 }}
                   transition={{ duration: 0.2 }}
-                  className="col-span-3 flex min-h-[96px] flex-col justify-between rounded-sm border border-border bg-surface/85 p-4"
+                  className="col-span-3 flex min-h-[76px] flex-col justify-between rounded-sm border border-border bg-surface/85 p-3.5"
                 >
-                  <span className="font-mono text-[11px] text-slate">
+                  <span className="font-mono text-[10px] tracking-wider text-slate">
                     FOCUS
                   </span>
                   <span className="text-sm font-semibold text-ink">
@@ -154,13 +156,13 @@ export function HeroSection({ featuredCount }: { featuredCount: number }) {
                 </motion.div>
               </div>
 
-              <div className="flex items-center justify-between border-t border-border/80 pt-3">
-                <span className="font-mono text-xs text-ink-muted">
+              <div className="flex items-center justify-between border-t border-border/80 pt-2.5">
+                <span className="font-mono text-[11px] text-ink-muted">
                   {featuredCount} FEATURED CASE STUDIES
                 </span>
                 <Link
                   href="/#projects"
-                  className="group inline-flex items-center gap-1 rounded-xs font-mono text-xs font-medium text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="group inline-flex items-center gap-1 rounded-xs font-mono text-[11px] font-medium text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   <span>VIEW ARCHIVE</span>
                   <ArrowRight

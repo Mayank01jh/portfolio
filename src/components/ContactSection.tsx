@@ -79,27 +79,27 @@ export function ContactSection() {
         <div className="absolute inset-0 bg-ink/50" />
       </div>
 
-      <div className="relative mx-auto max-w-[1200px] px-6 pt-24 pb-16 lg:pt-32 lg:pb-24">
+      <div className="relative mx-auto max-w-[1200px] px-6 pt-24 pb-12 lg:pt-28 lg:pb-16">
         <RevealBlock>
-          <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12">
-            <div className="flex flex-col justify-between gap-6 lg:col-span-5">
-              <div className="flex flex-col gap-3 rounded-xl border border-surface-elevated/75 bg-surface-elevated/86 p-6 shadow-md backdrop-blur-md">
-                <span className="font-mono text-xs uppercase tracking-wider text-slate">
+          <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
+            <div className="flex flex-col justify-between gap-5 lg:col-span-5">
+              <div className="flex flex-col gap-2.5 rounded-xl border border-surface-elevated/75 bg-surface-elevated/88 p-5 shadow-md backdrop-blur-md">
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-slate">
                   06 / Get in Touch
                 </span>
                 <h2
                   id="contact-heading"
-                  className="font-display text-[28px] leading-[1.2] font-semibold tracking-tight text-ink lg:text-[36px]"
+                  className="font-display text-2xl leading-[1.15] font-bold tracking-tight text-ink sm:text-[30px]"
                 >
                   Contact
                 </h2>
-                <p className="text-base leading-relaxed text-ink-muted">
+                <p className="text-sm leading-relaxed text-ink-muted">
                   Open to software engineering and AI/ML internship conversations,
                   technical collaboration, and project feedback.
                 </p>
               </div>
 
-              <div className="flex flex-col gap-3 rounded-xl border border-surface-elevated/75 bg-surface-elevated/86 p-6 shadow-md backdrop-blur-md">
+              <div className="flex flex-col gap-3 rounded-xl border border-surface-elevated/75 bg-surface-elevated/88 p-5 shadow-md backdrop-blur-md">
               {siteConfig.emailVerified ? (
                 <a
                   href={`mailto:${siteConfig.email}`}
