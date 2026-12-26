@@ -148,7 +148,7 @@ export function ProjectsSection() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveFilter(option.id)}
-                  className={`relative rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas ${
+                  className={`relative min-h-10 rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas ${
                     isSelected
                       ? "text-canvas"
                       : "border border-border bg-surface-elevated text-slate hover:border-border-strong hover:text-ink"

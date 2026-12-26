@@ -75,7 +75,7 @@ export function Navbar() {
         <div className="flex shrink-0 items-center gap-2">
           <Link
             href="/resume"
-            className="inline-flex items-center gap-1.5 rounded-sm border border-border-strong bg-surface-elevated px-3.5 py-1.5 text-sm font-medium text-ink transition-colors duration-200 hover:bg-ink hover:text-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-sm border border-border-strong bg-surface-elevated px-3.5 py-2 text-sm font-medium text-ink transition-colors duration-200 hover:bg-ink hover:text-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
           >
             <FileText className="h-4 w-4" aria-hidden="true" />
             <span>Resume</span>
@@ -88,7 +88,7 @@ export function Navbar() {
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-sm border border-border bg-surface-elevated text-ink transition-colors hover:border-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-border bg-surface-elevated text-ink transition-colors hover:border-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:hidden"
           >
             {mobileOpen ? (
               <X className="h-4 w-4" aria-hidden="true" />

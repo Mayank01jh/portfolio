@@ -34,7 +34,7 @@ export function HeroSection({ featuredCount }: { featuredCount: number }) {
           {/* Left Frosted Glassmorphism Hero Card */}
           <div className="lg:col-span-7">
             <HeroStagger delay={0}>
-              <div className="flex flex-col gap-4 rounded-xl border border-surface-elevated/75 bg-surface-elevated/84 p-6 shadow-xl backdrop-blur-md sm:p-7">
+              <div className="flex flex-col gap-4 rounded-xl border border-surface-elevated/80 bg-surface-elevated/92 p-6 shadow-xl backdrop-blur-md sm:p-7">
                 <div>
                   <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-elevated/90 px-3 py-1 font-mono text-[11px] tracking-wide text-ink">
                     <span className="relative flex h-2 w-2" aria-hidden="true">
@@ -92,7 +92,7 @@ export function HeroSection({ featuredCount }: { featuredCount: number }) {
 
           {/* Right Frosted Glassmorphism Index Card */}
           <HeroStagger delay={0.18} className="lg:col-span-5">
-            <div className="flex flex-col gap-3 rounded-xl border border-surface-elevated/75 bg-surface-elevated/84 p-5 shadow-xl backdrop-blur-md">
+            <div className="flex flex-col gap-3 rounded-xl border border-surface-elevated/80 bg-surface-elevated/92 p-5 shadow-xl backdrop-blur-md">
               <div className="flex items-center justify-between border-b border-border/80 pb-2.5">
                 <span className="font-mono text-[11px] tracking-wider text-ink-muted">
                   SYSTEM_INDEX // 2026

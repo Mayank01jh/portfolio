@@ -180,10 +180,12 @@ export function ContactSection() {
                 <input
                   type="text"
                   required
+                  autoComplete="name"
+                  aria-invalid={Boolean(errorMessage && name.trim().length < 2)}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Your name"
-                  className="w-full rounded-sm border border-border bg-canvas px-4 py-2.5 text-base text-ink placeholder:text-slate focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25"
+                  className="min-h-11 w-full rounded-sm border border-border bg-canvas px-4 py-2.5 text-base text-ink placeholder:text-slate focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25"
                 />
               </label>
 
@@ -194,10 +196,15 @@ export function ContactSection() {
                 <input
                   type="email"
                   required
+                  autoComplete="email"
+                  inputMode="email"
+                  aria-invalid={Boolean(
+                    errorMessage && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
+                  )}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@company.com"
-                  className="w-full rounded-sm border border-border bg-canvas px-4 py-2.5 text-base text-ink placeholder:text-slate focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25"
+                  className="min-h-11 w-full rounded-sm border border-border bg-canvas px-4 py-2.5 text-base text-ink placeholder:text-slate focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25"
                 />
               </label>
             </div>
@@ -229,7 +236,7 @@ export function ContactSection() {
               </p>
               <button
                 type="submit"
-                className="inline-flex shrink-0 items-center gap-2 rounded-sm bg-accent px-6 py-3 text-[15px] font-semibold text-surface-elevated transition-colors duration-200 hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated"
+                className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-sm bg-accent px-6 py-3 text-[15px] font-semibold text-surface-elevated transition-colors duration-200 hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated"
               >
                 <span>Draft Email</span>
                 <Send className="h-4 w-4" aria-hidden="true" />

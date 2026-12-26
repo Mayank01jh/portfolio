@@ -65,7 +65,7 @@ export default function RootLayout({
       lang="en"
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-canvas font-body text-ink antialiased selection:bg-accent-soft selection:text-ink">
+      <body className="min-h-dvh bg-canvas font-body text-ink antialiased selection:bg-accent-soft selection:text-ink">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-surface-elevated"
@@ -73,7 +73,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <MotionProvider>
-          <div id="top" className="flex min-h-screen flex-col">
+          <div id="top" className="flex min-h-dvh flex-col">
             <Navbar />
             <main id="main-content" className="flex-1">
               {children}
