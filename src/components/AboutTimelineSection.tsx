@@ -44,12 +44,12 @@ export function AboutTimelineSection() {
                 alt=""
                 fill
                 sizes="(max-width: 1024px) 100vw, 480px"
-                className="object-cover object-[center_58%]"
+                className="object-cover object-[center_36%]"
               />
               <div className="absolute inset-0 bg-ink/25" />
             </div>
 
-            <div className="relative flex h-full flex-col justify-between gap-28 p-5 sm:gap-36">
+            <div className="relative flex h-full flex-col justify-between gap-44 p-5 sm:gap-52">
               <div className="flex flex-col gap-3 rounded-lg border border-surface-elevated/55 bg-surface-elevated/62 p-5 shadow-md backdrop-blur-md">
                 <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
                   01 / Profile

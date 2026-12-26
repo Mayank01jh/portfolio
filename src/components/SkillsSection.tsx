@@ -10,23 +10,26 @@ export function SkillsSection() {
     <section
       id="skills"
       aria-labelledby="skills-heading"
-      className="relative overflow-hidden border-b border-border"
+      className="relative overflow-hidden border-b border-border bg-ink"
     >
-      {/* Lake portrait framed on the right so left-side cards never cover the face */}
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+      {/* Lake portrait shifted right so left-side cards never touch the face */}
+      <div
+        className="pointer-events-none absolute inset-y-0 right-0 left-0 lg:left-[32%]"
+        aria-hidden="true"
+      >
         <Image
           src="/images/portrait-lake.jpg"
           alt=""
           fill
-          sizes="100vw"
-          className="object-cover object-[75%_18%]"
+          sizes="(max-width: 1024px) 100vw, 68vw"
+          className="object-cover object-[center_18%]"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink/55 via-ink/25 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/35 to-transparent" />
       </div>
 
       <div className="relative mx-auto max-w-[1380px] px-6 py-14 lg:py-20">
         <RevealBlock>
-          <div className="w-full lg:max-w-[660px]">
+          <div className="w-full lg:max-w-[540px]">
             <div className="mb-6 inline-flex flex-col gap-1.5 rounded-xl border border-surface-elevated/60 bg-surface-elevated/68 px-5 py-4 shadow-md backdrop-blur-md">
               <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
                 04 / Capabilities
