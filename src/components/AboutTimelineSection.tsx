@@ -33,62 +33,46 @@ export function AboutTimelineSection() {
       <div className="relative mx-auto max-w-[1200px] px-6 py-12 lg:py-16">
         <RevealBlock>
         <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
-          {/* Left Column: Courtyard Artwork Background + Frosted Profile Glass */}
-          <div className="relative overflow-hidden rounded-xl border border-border lg:col-span-5">
-            <div
-              className="pointer-events-none absolute inset-0"
-              aria-hidden="true"
-            >
-              <Image
-                src="/images/portrait-courtyard.jpg"
-                alt=""
-                fill
-                sizes="(max-width: 1024px) 100vw, 480px"
-                className="object-cover object-[center_36%]"
-              />
-              <div className="absolute inset-0 bg-ink/25" />
+          {/* Left Column: Frosted Profile Glass */}
+          <div className="flex flex-col justify-between gap-4 lg:col-span-5">
+            <div className="flex flex-col gap-3 rounded-xl border border-surface-elevated/60 bg-surface-elevated/68 p-6 shadow-md backdrop-blur-md">
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
+                01 / Profile
+              </span>
+              <h2
+                id="about-heading"
+                className="font-display text-2xl leading-[1.15] font-bold tracking-tight text-ink sm:text-[30px]"
+              >
+                About
+              </h2>
+              <p className="text-sm leading-relaxed text-ink sm:text-[15px]">
+                {siteConfig.aboutParagraph}
+              </p>
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                {siteConfig.focusAreas.map((area) => (
+                  <span
+                    key={area}
+                    className="rounded-xs border border-surface-elevated/60 bg-surface/65 px-2.5 py-1 font-mono text-[11px] text-ink backdrop-blur-xs"
+                  >
+                    {area}
+                  </span>
+                ))}
+              </div>
             </div>
 
-            <div className="relative flex h-full flex-col justify-between gap-44 p-5 sm:gap-52">
-              <div className="flex flex-col gap-3 rounded-lg border border-surface-elevated/55 bg-surface-elevated/62 p-5 shadow-md backdrop-blur-md">
-                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
-                  01 / Profile
+            <div className="flex flex-col gap-2 rounded-xl border border-surface-elevated/60 bg-surface-elevated/68 p-6 shadow-md backdrop-blur-md">
+              <div className="flex items-center justify-between border-b border-border/60 pb-2">
+                <span className="font-mono text-[11px] tracking-wider text-ink-muted">
+                  CURRENTLY EXPLORING
                 </span>
-                <h2
-                  id="about-heading"
-                  className="font-display text-2xl leading-[1.15] font-bold tracking-tight text-ink sm:text-[30px]"
-                >
-                  About
-                </h2>
-                <p className="text-sm leading-relaxed text-ink sm:text-[15px]">
-                  {siteConfig.aboutParagraph}
-                </p>
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {siteConfig.focusAreas.map((area) => (
-                    <span
-                      key={area}
-                      className="rounded-xs border border-surface-elevated/60 bg-surface/65 px-2.5 py-1 font-mono text-[11px] text-ink backdrop-blur-xs"
-                    >
-                      {area}
-                    </span>
-                  ))}
-                </div>
+                <span
+                  className="h-2 w-2 rounded-full bg-accent"
+                  aria-hidden="true"
+                />
               </div>
-
-              <div className="flex flex-col gap-2 rounded-lg border border-surface-elevated/55 bg-surface-elevated/62 p-5 shadow-md backdrop-blur-md">
-                <div className="flex items-center justify-between border-b border-border/60 pb-2">
-                  <span className="font-mono text-[11px] tracking-wider text-ink-muted">
-                    CURRENTLY EXPLORING
-                  </span>
-                  <span
-                    className="h-2 w-2 rounded-full bg-accent"
-                    aria-hidden="true"
-                  />
-                </div>
-                <p className="text-sm leading-relaxed text-ink">
-                  {siteConfig.currentlyExploring}
-                </p>
-              </div>
+              <p className="text-sm leading-relaxed text-ink">
+                {siteConfig.currentlyExploring}
+              </p>
             </div>
           </div>
 
