@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Award, Download, X } from "lucide-react";
 import type { Certificate, CertificateType } from "@/types/portfolio";
@@ -44,22 +43,10 @@ export function CertificatesSection() {
     <section
       id="certificates"
       aria-labelledby="certificates-heading"
-      className="relative overflow-hidden border-b border-border"
+      className="mx-auto max-w-[1200px] border-b border-border px-6 py-12 lg:py-16"
     >
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <Image
-          src="/images/scene-ghats-night.jpg"
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-ink/35" />
-      </div>
-
-      <div className="relative mx-auto max-w-[1200px] px-6 py-12 lg:py-16">
-        <RevealBlock>
-          <div className="mb-8 inline-flex flex-col gap-1.5 rounded-xl border border-surface-elevated/55 bg-surface-elevated/62 px-5 py-4 shadow-md backdrop-blur-md">
+      <RevealBlock>
+        <div className="mb-8 flex flex-col gap-1.5">
           <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-slate">
             05 / Credentials
           </span>
@@ -87,7 +74,7 @@ export function CertificatesSection() {
                   lastTriggerRef.current = e.currentTarget;
                   setSelectedCert(cert);
                 }}
-                className="group flex h-full w-full flex-col justify-between gap-4 rounded-xl border border-surface-elevated/55 bg-surface-elevated/65 p-5 text-left shadow-md backdrop-blur-md transition-all duration-200 hover:-translate-y-1 hover:border-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+                className="group flex h-full w-full flex-col justify-between gap-4 rounded-xl border border-border bg-surface-elevated p-5 text-left transition-all duration-200 hover:-translate-y-1 hover:border-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
               >
                 <div className="flex flex-col gap-3">
                   <div className="flex items-center justify-between gap-2">
@@ -115,7 +102,6 @@ export function CertificatesSection() {
           ))}
         </StaggerGrid>
       </RevealBlock>
-      </div>
 
       {/* Accessible Certificate Details Modal */}
       <AnimatePresence>
