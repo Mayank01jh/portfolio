@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
 interface OrigamiFoxSvgProps {
@@ -123,46 +123,102 @@ interface OrigamiFoxMascotProps {
 export function OrigamiFoxMascot({ className = "" }: OrigamiFoxMascotProps) {
   const prefersReduced = useReducedMotion();
   const [hopCount, setHopCount] = useState(0);
+  const [wander, setWander] = useState({ x: 0, facing: 1, tilt: 0 });
+  const currentXRef = useRef(0);
+
+  useEffect(() => {
+    if (prefersReduced) return;
+
+    let timer: ReturnType<typeof setTimeout>;
+    const scheduleNext = () => {
+      const delay = 2600 + Math.random() * 2400;
+      timer = setTimeout(() => {
+        const roll = Math.random();
+        if (roll < 0.65) {
+          // Trot to a random spot along the card edge without crossing into the center portrait
+          const nextX = -Math.round(Math.random() * 190);
+          const facing = nextX <= currentXRef.current ? 1 : -1;
+          currentXRef.current = nextX;
+          setWander({ x: nextX, facing, tilt: 0 });
+          // Small hop as it trots
+          setHopCount((c) => c + 1);
+        } else if (roll < 0.85) {
+          // Curious head tilt in place
+          setWander((prev) => ({
+            ...prev,
+            tilt: Math.random() > 0.5 ? -6 : 6,
+          }));
+        } else {
+          // Spontaneous hop in place
+          setWander((prev) => ({ ...prev, tilt: 0 }));
+          setHopCount((c) => c + 1);
+        }
+        scheduleNext();
+      }, delay);
+    };
+
+    scheduleNext();
+    return () => clearTimeout(timer);
+  }, [prefersReduced]);
 
   return (
-    <button
-      type="button"
-      onClick={() => setHopCount((c) => c + 1)}
-      aria-label="Origami fox mascot — click to make it hop"
-      className={`group relative inline-flex cursor-pointer flex-col items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded-lg ${className}`}
+    <motion.div
+      animate={prefersReduced ? undefined : { x: wander.x }}
+      transition={{ type: "spring", stiffness: 90, damping: 14 }}
+      className={`inline-flex flex-col items-center ${className}`}
     >
-      <motion.div
-        key={hopCount}
-        initial={hopCount > 0 && !prefersReduced ? { y: 0, scaleY: 0.88, scaleX: 1.1 } : false}
-        animate={
-          prefersReduced
-            ? undefined
-            : hopCount > 0
-              ? {
-                  y: [0, -22, 0],
-                  scaleY: [0.88, 1.08, 0.94, 1],
-                  scaleX: [1.1, 0.95, 1.04, 1],
-                }
-              : {
-                  y: [0, -3, 0],
-                }
-        }
-        transition={
-          hopCount > 0
-            ? { duration: 0.55, ease: [0.22, 1, 0.36, 1] }
-            : { duration: 3.4, repeat: Infinity, ease: "easeInOut" }
-        }
-        className="relative"
+      <button
+        type="button"
+        onClick={() => setHopCount((c) => c + 1)}
+        aria-label="Origami fox mascot — click to make it hop"
+        className="group relative inline-flex cursor-pointer flex-col items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
       >
-        <OrigamiFoxSvg />
-      </motion.div>
+        <motion.div
+          animate={
+            prefersReduced
+              ? undefined
+              : { scaleX: wander.facing, rotate: wander.tilt }
+          }
+          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <motion.div
+            key={hopCount}
+            initial={
+              hopCount > 0 && !prefersReduced
+                ? { y: 0, scaleY: 0.88, scaleX: 1.1 }
+                : false
+            }
+            animate={
+              prefersReduced
+                ? undefined
+                : hopCount > 0
+                  ? {
+                      y: [0, -18, 0],
+                      scaleY: [0.88, 1.08, 0.94, 1],
+                      scaleX: [1.1, 0.95, 1.04, 1],
+                    }
+                  : {
+                      y: [0, -3, 0],
+                    }
+            }
+            transition={
+              hopCount > 0
+                ? { duration: 0.55, ease: [0.22, 1, 0.36, 1] }
+                : { duration: 3.4, repeat: Infinity, ease: "easeInOut" }
+            }
+            className="relative"
+          >
+            <OrigamiFoxSvg />
+          </motion.div>
+        </motion.div>
 
-      {/* Soft ground shadow */}
-      <span
-        aria-hidden="true"
-        className="-mt-1.5 h-1.5 w-14 rounded-full bg-ink/25 blur-[2px] transition-transform duration-200 group-hover:scale-90"
-      />
-    </button>
+        {/* Soft ground shadow */}
+        <span
+          aria-hidden="true"
+          className="-mt-1.5 h-1.5 w-14 rounded-full bg-ink/25 blur-[2px] transition-transform duration-200 group-hover:scale-90"
+        />
+      </button>
+    </motion.div>
   );
 }
 
