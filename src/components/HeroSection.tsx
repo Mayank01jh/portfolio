@@ -7,6 +7,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowRight, FileText } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { HeroStagger } from "./MotionPrimitives";
+import { OrigamiFoxMascot, WindConfetti } from "./OrigamiFoxMascot";
 
 export function HeroSection({ featuredCount }: { featuredCount: number }) {
   const prefersReduced = useReducedMotion();
@@ -28,6 +29,9 @@ export function HeroSection({ featuredCount }: { featuredCount: number }) {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent" />
       </div>
+
+      {/* Gentle wind-drifting origami paper confetti */}
+      <WindConfetti />
 
       {/* Side-pinned corner cards leaving the center portrait completely clear */}
       <div className="relative mx-auto w-full max-w-[1380px] px-6 pt-56 pb-8 lg:pt-24 lg:pb-10">
@@ -91,8 +95,11 @@ export function HeroSection({ featuredCount }: { featuredCount: number }) {
             </HeroStagger>
           </div>
 
-          {/* Right Corner Frosted Index Card */}
+          {/* Right Corner Frosted Index Card + Origami Fox Mascot */}
           <HeroStagger delay={0.18} className="w-full lg:max-w-[350px]">
+            <div className="mb-1 flex justify-end pr-2">
+              <OrigamiFoxMascot />
+            </div>
             <div className="flex flex-col gap-2.5 rounded-xl border border-surface-elevated/60 bg-surface-elevated/68 p-4 shadow-xl backdrop-blur-md">
               <div className="flex items-center justify-between border-b border-border/60 pb-2">
                 <span className="font-mono text-[11px] tracking-wider text-ink-muted">
