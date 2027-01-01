@@ -90,7 +90,13 @@ export interface SkillGroup {
   title: string;
   items: {
     name: string;
-    sourceNote: "Resume-listed" | "Project-observed" | "Coursework";
+    sourceNote:
+      | "Resume-listed"
+      | "LinkedIn-listed"
+      | "IILM University"
+      | "9AI Internship"
+      | "Project-observed"
+      | "Coursework";
     projectCategory?: ProjectCategory;
   }[];
 }
