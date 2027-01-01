@@ -7,7 +7,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowRight, FileText } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { HeroStagger } from "./MotionPrimitives";
-import { OrigamiFoxMascot, WindConfetti } from "./OrigamiFoxMascot";
+import { WindConfetti } from "./OrigamiFoxMascot";
 
 export function HeroSection({ featuredCount }: { featuredCount: number }) {
   const prefersReduced = useReducedMotion();
@@ -95,11 +95,8 @@ export function HeroSection({ featuredCount }: { featuredCount: number }) {
             </HeroStagger>
           </div>
 
-          {/* Right Corner Frosted Index Card + Origami Fox Mascot */}
+          {/* Right Corner Frosted Index Card */}
           <HeroStagger delay={0.18} className="w-full lg:max-w-[350px]">
-            <div className="mb-1 flex justify-end pr-2">
-              <OrigamiFoxMascot />
-            </div>
             <div className="flex flex-col gap-2.5 rounded-xl border border-surface-elevated/60 bg-surface-elevated/68 p-4 shadow-xl backdrop-blur-md">
               <div className="flex items-center justify-between border-b border-border/60 pb-2">
                 <span className="font-mono text-[11px] tracking-wider text-ink-muted">

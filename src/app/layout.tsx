@@ -5,6 +5,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { MotionProvider } from "@/components/MotionPrimitives";
 import { FoxAssistant } from "@/components/FoxAssistant";
+import { OrigamiFoxMascot } from "@/components/OrigamiFoxMascot";
 import { siteConfig } from "@/data/site";
 
 const spaceGrotesk = Space_Grotesk({
@@ -80,6 +81,7 @@ export default function RootLayout({
               {children}
             </main>
             <Footer />
+            <OrigamiFoxMascot />
             <FoxAssistant />
           </div>
         </MotionProvider>

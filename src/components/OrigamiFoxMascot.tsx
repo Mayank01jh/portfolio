@@ -202,14 +202,23 @@ export function OrigamiFoxMascot({ className = "" }: OrigamiFoxMascotProps) {
   const prefersReduced = useReducedMotion();
   const [hopCount, setHopCount] = useState(0);
   const [mood, setMood] = useState<FoxMood>("idle");
-  const [wander, setWander] = useState({ x: 0, facing: 1, tilt: 0 });
-  const anchorRef = useRef<HTMLDivElement>(null);
-  const currentXRef = useRef(0);
+  const [pos, setPos] = useState({ x: 40, y: 120, facing: 1, tilt: 0 });
+  const [mounted, setMounted] = useState(false);
+  const posRef = useRef({ x: 40, y: 120 });
   const lastMouseTimeRef = useRef(0);
 
-  // Follow cursor gently when moving, roam or sleep when idle
+  // Initialize starting position on client
   useEffect(() => {
-    if (prefersReduced) return;
+    const startX = Math.max(24, window.innerWidth - 220);
+    const startY = Math.max(88, Math.round(window.innerHeight * 0.42));
+    posRef.current = { x: startX, y: startY };
+    setPos({ x: startX, y: startY, facing: 1, tilt: 0 });
+    setMounted(true);
+  }, []);
+
+  // Follow cursor anywhere across the viewport when moving
+  useEffect(() => {
+    if (prefersReduced || !mounted) return;
 
     let rafId: number | null = null;
     const onMouseMove = (e: MouseEvent) => {
@@ -219,17 +228,19 @@ export function OrigamiFoxMascot({ className = "" }: OrigamiFoxMascotProps) {
 
       if (rafId) cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(() => {
-        const el = anchorRef.current;
-        if (!el) return;
-        const rect = el.getBoundingClientRect();
-        // Keep fox within [-340, 20] px relative to its anchor
-        const rawDelta = e.clientX - (rect.left + rect.width / 2);
-        const clampedX = Math.max(-340, Math.min(20, Math.round(rawDelta)));
-        if (Math.abs(clampedX - currentXRef.current) > 14) {
-          const facing = clampedX <= currentXRef.current ? 1 : -1;
-          currentXRef.current = clampedX;
+        const maxX = Math.max(24, window.innerWidth - 156);
+        const maxY = Math.max(88, window.innerHeight - 150);
+        // Trail slightly behind the cursor so it doesn't sit directly under clicks
+        const targetX = Math.max(24, Math.min(maxX, Math.round(e.clientX - 66)));
+        const targetY = Math.max(80, Math.min(maxY, Math.round(e.clientY - 56)));
+        const dx = targetX - posRef.current.x;
+        const dy = targetY - posRef.current.y;
+
+        if (Math.hypot(dx, dy) > 22) {
+          const facing = dx < 0 ? 1 : -1;
+          posRef.current = { x: targetX, y: targetY };
           setMood("excited");
-          setWander({ x: clampedX, facing, tilt: 0 });
+          setPos({ x: targetX, y: targetY, facing, tilt: 0 });
         }
       });
     };
@@ -239,11 +250,11 @@ export function OrigamiFoxMascot({ className = "" }: OrigamiFoxMascotProps) {
       window.removeEventListener("mousemove", onMouseMove);
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, [prefersReduced]);
+  }, [prefersReduced, mounted]);
 
-  // Autonomous roam, facial expressions, and sleep when cursor is still
+  // Autonomous full-viewport roaming, facial expressions, and sleeping when idle
   useEffect(() => {
-    if (prefersReduced) return;
+    if (prefersReduced || !mounted) return;
 
     const interval = setInterval(() => {
       const idleMs = Date.now() - lastMouseTimeRef.current;
@@ -251,33 +262,36 @@ export function OrigamiFoxMascot({ className = "" }: OrigamiFoxMascotProps) {
 
       if (idleMs > 9000 && Math.random() < 0.55) {
         setMood("sleeping");
-        setWander((prev) => ({ ...prev, tilt: 0 }));
+        setPos((prev) => ({ ...prev, tilt: 0 }));
         return;
       }
 
       const roll = Math.random();
-      if (roll < 0.5) {
-        const nextX = -Math.round(Math.random() * 260);
-        const facing = nextX <= currentXRef.current ? 1 : -1;
-        currentXRef.current = nextX;
+      if (roll < 0.55) {
+        const maxX = Math.max(24, window.innerWidth - 156);
+        const maxY = Math.max(88, window.innerHeight - 150);
+        const nextX = Math.round(24 + Math.random() * (maxX - 24));
+        const nextY = Math.round(80 + Math.random() * (maxY - 80));
+        const facing = nextX <= posRef.current.x ? 1 : -1;
+        posRef.current = { x: nextX, y: nextY };
         setMood("idle");
-        setWander({ x: nextX, facing, tilt: 0 });
+        setPos({ x: nextX, y: nextY, facing, tilt: 0 });
         setHopCount((c) => c + 1);
-      } else if (roll < 0.78) {
+      } else if (roll < 0.8) {
         setMood(Math.random() > 0.5 ? "curious" : "happy");
-        setWander((prev) => ({
+        setPos((prev) => ({
           ...prev,
-          tilt: Math.random() > 0.5 ? -6 : 6,
+          tilt: Math.random() > 0.5 ? -7 : 7,
         }));
       } else {
         setMood("excited");
-        setWander((prev) => ({ ...prev, tilt: 0 }));
+        setPos((prev) => ({ ...prev, tilt: 0 }));
         setHopCount((c) => c + 1);
       }
-    }, 3200);
+    }, 3400);
 
     return () => clearInterval(interval);
-  }, [prefersReduced]);
+  }, [prefersReduced, mounted]);
 
   const handleClick = () => {
     lastMouseTimeRef.current = Date.now();
@@ -285,23 +299,27 @@ export function OrigamiFoxMascot({ className = "" }: OrigamiFoxMascotProps) {
     setHopCount((c) => c + 1);
   };
 
+  if (!mounted) return null;
+
   return (
-    <div ref={anchorRef} className={`relative inline-flex justify-end ${className}`}>
+    <div
+      className={`no-print pointer-events-none fixed inset-0 z-30 overflow-hidden ${className}`}
+    >
       <motion.div
-        animate={prefersReduced ? undefined : { x: wander.x }}
-        transition={{ type: "spring", stiffness: 85, damping: 15 }}
-        className="relative inline-flex flex-col items-center"
+        animate={prefersReduced ? { x: pos.x, y: pos.y } : { x: pos.x, y: pos.y }}
+        transition={{ type: "spring", stiffness: 75, damping: 15 }}
+        className="pointer-events-auto absolute top-0 left-0 inline-flex flex-col items-center"
       >
         {/* Floating Zzz when sleeping */}
         <AnimatePresence>
           {mood === "sleeping" && !prefersReduced && (
             <motion.span
               initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: [0.3, 1, 0.3], y: [-2, -12, -2] }}
+              animate={{ opacity: [0.3, 1, 0.3], y: [-2, -14, -2] }}
               exit={{ opacity: 0 }}
               transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
               aria-hidden="true"
-              className="pointer-events-none -mb-2 font-mono text-xs font-semibold text-surface-elevated drop-shadow"
+              className="pointer-events-none -mb-2 font-mono text-sm font-semibold text-surface-elevated drop-shadow"
             >
               z Z z
             </motion.span>
@@ -318,7 +336,7 @@ export function OrigamiFoxMascot({ className = "" }: OrigamiFoxMascotProps) {
             animate={
               prefersReduced
                 ? undefined
-                : { scaleX: wander.facing, rotate: wander.tilt }
+                : { scaleX: pos.facing, rotate: pos.tilt }
             }
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
           >
@@ -334,12 +352,12 @@ export function OrigamiFoxMascot({ className = "" }: OrigamiFoxMascotProps) {
                   ? undefined
                   : hopCount > 0
                     ? {
-                        y: [0, -18, 0],
+                        y: [0, -22, 0],
                         scaleY: [0.88, 1.08, 0.94, 1],
                         scaleX: [1.1, 0.95, 1.04, 1],
                       }
                     : {
-                        y: [0, -3, 0],
+                        y: [0, -4, 0],
                       }
               }
               transition={
@@ -349,14 +367,14 @@ export function OrigamiFoxMascot({ className = "" }: OrigamiFoxMascotProps) {
               }
               className="relative"
             >
-              <OrigamiFoxSvg mood={mood} />
+              <OrigamiFoxSvg width={132} height={120} mood={mood} />
             </motion.div>
           </motion.div>
 
           {/* Soft ground shadow */}
           <span
             aria-hidden="true"
-            className="-mt-1.5 h-1.5 w-14 rounded-full bg-ink/25 blur-[2px] transition-transform duration-200 group-hover:scale-90"
+            className="-mt-2 h-2 w-20 rounded-full bg-ink/25 blur-[2px] transition-transform duration-200 group-hover:scale-90"
           />
         </button>
       </motion.div>
