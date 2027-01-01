@@ -1,10 +1,141 @@
 import type { Project } from "@/types/portfolio";
 
 /**
- * Project inventory confirmed by owner.
+ * Project inventory confirmed from owner's resume & GitHub repositories.
  * Private repositories MUST NEVER expose `githubUrl`.
  */
 export const featuredProjects: Project[] = [
+  {
+    slug: "hiring-platform",
+    name: "hiring.",
+    tagline: "AI-Powered Candidate Matching Platform",
+    summary:
+      "FastAPI, Pydantic, and GPT-4o-mini information retrieval engine with hybrid vector + sparse scoring, MongoDB vector spaces, and Celery worker clusters.",
+    category: "ai-ml",
+    categories: ["ai-ml", "backend"],
+    status: "completed",
+    visibility: "public",
+    featured: true,
+    needsVerification: false,
+    techStack: ["FastAPI", "MongoDB", "Redis", "OpenAI API", "Celery"],
+    role: "AI & Backend Systems Engineer",
+    problem:
+      "Parsing unformatted resume byte-streams and matching candidates accurately against job requirements without blocking gateway response times.",
+    solution:
+      "Built a FastAPI + Pydantic + GPT-4o-mini extraction pipeline paired with a hybrid scoring matrix (40% dense vector embeddings + 60% sparse token matrices) and Celery background workers.",
+    features: [
+      "Automated resume byte-stream extraction into strictly validated JSON schemas",
+      "Hybrid scoring matrix combining dense embeddings (40%) and sparse token matrices (60%) over MongoDB",
+      "Numerical intent segmentation gates enforcing an 80.0% composite match floor and top-18 result cap",
+      "Isolated Celery worker clusters keeping gateway endpoints sub-second",
+    ],
+    architecture: [
+      { label: "GATEWAY", value: "FastAPI + Pydantic" },
+      { label: "EXTRACTION", value: "GPT-4o-mini" },
+      { label: "SCORING", value: "Hybrid Vector Search" },
+      { label: "WORKERS", value: "Redis + Celery" },
+    ],
+    challenges: [
+      "Offloading heavy document text-mining workflows to Celery queues while preserving strict schema validation and sub-second API responsiveness.",
+    ],
+    outcomes: [
+      "Enforced an 80.0% composite match floor with an optimized top-18 result cap.",
+    ],
+    githubUrl: "https://github.com/Mayank01jh/hireblind",
+  },
+  {
+    slug: "url-shortner",
+    name: "URL-Shortner",
+    tagline: "High-performance backend routing utility",
+    summary:
+      "Python backend routing utility compressing expansive source URLs into deterministic base strings with collision resolution and sub-second lookups.",
+    category: "backend",
+    categories: ["backend", "tools"],
+    status: "completed",
+    visibility: "public",
+    featured: true,
+    needsVerification: false,
+    techStack: ["Python", "REST API", "Git"],
+    role: "Backend Engineer",
+    problem:
+      "Long, unwieldy URLs require compact, collision-free deterministic short links with fast redirection lookups.",
+    solution:
+      "Engineered a Python REST API routing utility with custom collision-resolution algorithms and optimized indexing parameters.",
+    features: [
+      "Deterministic base-string URL compression",
+      "Custom data collision-resolution algorithms",
+      "Optimized indexing for sub-second redirection lookups",
+    ],
+    architecture: [
+      { label: "INPUT", value: "Source URL" },
+      { label: "HASH", value: "Deterministic Base" },
+      { label: "INDEX", value: "Collision Guard" },
+      { label: "OUTPUT", value: "Fast Redirect" },
+    ],
+    challenges: [
+      "Guaranteeing absolute link uniqueness under concurrent URL generation without degrading lookup speed.",
+    ],
+    outcomes: [
+      "Public repository delivering sub-second redirection lookups.",
+    ],
+    githubUrl: "https://github.com/Mayank01jh/URL-Shortner",
+  },
+  {
+    slug: "radient-blog",
+    name: "Radient-Blog / BLOGpost",
+    tagline: "Full-stack content publishing web application",
+    summary:
+      "Full-stack content publishing platform integrating a decoupled data persistence layout, modular client networking logic, and MIT-licensed API contracts.",
+    category: "web",
+    categories: ["web", "backend"],
+    status: "completed",
+    visibility: "public",
+    featured: true,
+    needsVerification: false,
+    techStack: ["Python", "JavaScript", "Full-Stack"],
+    role: "Full-Stack Developer",
+    problem:
+      "Content publishing workflows require clean separation between data persistence, mutation contracts, and client networking.",
+    solution:
+      "Developed a decoupled persistence architecture with modular client networking and uniform mutation/query access contracts under an MIT License.",
+    features: [
+      "Decoupled data persistence layout",
+      "Modular client networking logic",
+      "Uniform mutation updates, dynamic formatting, and secure query access",
+    ],
+    outcomes: [
+      "Open-source MIT-licensed full-stack publishing platform.",
+    ],
+    githubUrl: "https://github.com/Mayank01jh/Radient-Blog",
+  },
+  {
+    slug: "student-management-system",
+    name: "Student Management System (v0.1)",
+    tagline: "Java & MySQL academic records backend engine",
+    summary:
+      "Administrative desktop core backend engine in Java managing student academic records, profile processing, and MySQL relational integrity.",
+    category: "backend",
+    categories: ["backend", "systems"],
+    status: "completed",
+    visibility: "public",
+    featured: true,
+    needsVerification: false,
+    techStack: ["Java", "MySQL", "OOP"],
+    role: "Backend & Database Developer",
+    problem:
+      "Managing student academic records and profiles safely without structural duplicates or transactional inconsistencies.",
+    solution:
+      "Designed a Java OOP backend engine backed by persistent MySQL relational schemas with foreign key constraints.",
+    features: [
+      "Administrative desktop core backend engine in Java",
+      "Persistent MySQL relational schemas with foreign key constraints",
+      "Duplicate prevention and transaction-level integrity",
+    ],
+    outcomes: [
+      "Public repository with normalized relational schema integrity.",
+    ],
+    githubUrl: "https://github.com/Mayank01jh/student-management-system-0.1",
+  },
   {
     slug: "snapcheck",
     name: "SNAPCHECK",
@@ -143,39 +274,6 @@ export const featuredProjects: Project[] = [
     ],
   },
   {
-    slug: "resume-matching-platform",
-    name: "Resume-Matching-Platform",
-    tagline: "Structured resume-to-role matching workflow",
-    summary:
-      "Structured candidate-to-role evaluation workflow parsing resume attributes against job requirements.",
-    category: "ai-ml",
-    categories: ["ai-ml", "backend"],
-    status: "prototype",
-    visibility: "private",
-    featured: true,
-    needsVerification: false,
-    techStack: ["TypeScript"],
-    role: "TypeScript Architecture & Matching Logic",
-    problem:
-      "Comparing candidate resumes against structured job requirements manually is time-consuming and inconsistent.",
-    solution:
-      "TypeScript-based resume-matching platform structuring candidate attributes and role criteria for evaluation.",
-    features: [
-      "Structured resume attribute parsing",
-      "Role-to-candidate matching workflow",
-    ],
-    architecture: [
-      { label: "INPUT", value: "Resume / Role Data" },
-      { label: "CORE", value: "TypeScript Matching" },
-    ],
-    challenges: [
-      "Normalizing varied resume structures into comparable evaluation fields.",
-    ],
-    outcomes: [
-      "Private repository — source link intentionally withheld.",
-    ],
-  },
-  {
     slug: "synapse-27",
     name: "SYNAPSE-27",
     tagline: "Web interface & frontend exploration",
@@ -308,15 +406,15 @@ export const archiveRepositories: ArchiveRepo[] = [
   { name: "sevasetu", visibility: "public", language: "JavaScript", githubUrl: "https://github.com/Mayank01jh/sevasetu", demoUrl: "https://sevasetu-henna.vercel.app", note: "Web application · live on Vercel" },
   { name: "directpg-platform", visibility: "public", language: "TypeScript", githubUrl: "https://github.com/Mayank01jh/directpg-platform", demoUrl: "https://directpg.vercel.app", note: "Platform prototype · live on Vercel" },
   { name: "SMS", visibility: "public", language: "JavaScript", githubUrl: "https://github.com/Mayank01jh/SMS", demoUrl: "https://sms-khaki-chi.vercel.app", note: "Management system · live on Vercel" },
+  { name: "BLOGpost", visibility: "public", language: "Python", githubUrl: "https://github.com/Mayank01jh/BLOGpost", note: "Python blog backend" },
   { name: "rmp-1.1", visibility: "public", language: "TypeScript", githubUrl: "https://github.com/Mayank01jh/rmp-1.1", note: "TypeScript iteration" },
-  { name: "BLOGpost", visibility: "public", language: "Python", githubUrl: "https://github.com/Mayank01jh/BLOGpost", note: "Python blog project" },
-  { name: "Radient-Blog", visibility: "public", language: "JavaScript", githubUrl: "https://github.com/Mayank01jh/Radient-Blog", note: "JavaScript blog project" },
   { name: "KAARYA_OS", visibility: "public", githubUrl: "https://github.com/Mayank01jh/KAARYA_OS", note: "Public repository" },
   { name: "PAWtrack", visibility: "public", language: "HTML", githubUrl: "https://github.com/Mayank01jh/PAWtrack", note: "HTML web project" },
   { name: "vcs-campusnotes-2581199", visibility: "public", language: "JavaScript", githubUrl: "https://github.com/Mayank01jh/vcs-campusnotes-2581199", note: "Coursework / notes utility" },
   { name: "vcs", visibility: "public", githubUrl: "https://github.com/Mayank01jh/vcs", note: "Version-control project" },
   { name: "evaluation", visibility: "public", githubUrl: "https://github.com/Mayank01jh/evaluation", note: "Evaluation repository" },
   { name: "bootcamp", visibility: "public", githubUrl: "https://github.com/Mayank01jh/bootcamp", note: "Bootcamp classes 27–31" },
+  { name: "Resume-Matching-Platform", visibility: "private", language: "TypeScript", note: "Private repository — source link withheld" },
   { name: "POS", visibility: "private", language: "TypeScript", note: "Private repository — source link withheld" },
 ];
 

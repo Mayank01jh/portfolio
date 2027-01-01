@@ -7,6 +7,8 @@ import { siteConfig } from "@/data/site";
 import { experiences } from "@/data/experience";
 import { educationList } from "@/data/education";
 import { skillGroups } from "@/data/skills";
+import { featuredProjects } from "@/data/projects";
+import { certificates } from "@/data/certificates";
 
 export default function ResumePage() {
   return (
@@ -124,6 +126,41 @@ export default function ResumePage() {
               </div>
             ))}
           </div>
+        </section>
+
+        <section className="flex flex-col gap-4">
+          <h2 className="font-mono text-xs uppercase tracking-wider text-accent">
+            Selected Projects
+          </h2>
+          <div className="flex flex-col gap-3">
+            {featuredProjects.slice(0, 4).map((project) => (
+              <div key={project.slug}>
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="font-display text-base font-semibold text-ink">
+                    {project.name} — {project.tagline}
+                  </h3>
+                  <span className="font-mono text-xs text-slate">
+                    {project.techStack.join(", ")}
+                  </span>
+                </div>
+                <p className="mt-1 text-sm text-slate">{project.summary}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="flex flex-col gap-3">
+          <h2 className="font-mono text-xs uppercase tracking-wider text-accent">
+            Certifications &amp; Achievements
+          </h2>
+          <ul className="list-disc space-y-1 pl-5 text-sm text-slate">
+            {certificates.slice(0, 6).map((cert) => (
+              <li key={cert.id}>
+                <span className="font-medium text-ink">{cert.title}</span> —{" "}
+                {cert.issuer} ({cert.date})
+              </li>
+            ))}
+          </ul>
         </section>
       </article>
     </div>

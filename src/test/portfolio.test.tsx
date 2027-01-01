@@ -37,7 +37,7 @@ describe("ProjectsSection filtering and archive", () => {
     fireEvent.click(aiTab);
 
     expect(screen.getByText("SNAPCHECK")).toBeInTheDocument();
-    expect(screen.getByText("Resume-Matching-Platform")).toBeInTheDocument();
+    expect(screen.getByText("hiring.")).toBeInTheDocument();
     await waitFor(() => {
       expect(screen.queryByText("StockFlow")).not.toBeInTheDocument();
     });

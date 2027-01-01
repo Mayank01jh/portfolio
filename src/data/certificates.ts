@@ -2,6 +2,25 @@ import type { Certificate } from "@/types/portfolio";
 
 export const certificates: Certificate[] = [
   {
+    id: "oracle-ai-foundations-2025",
+    title: "Certified AI Foundations Associate",
+    issuer: "Oracle",
+    date: "2025",
+    type: "achievement",
+    description: "Oracle Certified AI Foundations Associate credential.",
+    needsVerification: false,
+  },
+  {
+    id: "iilm-ideathon-finalist-2025",
+    title: "IILM Ideathon Finalist",
+    issuer: "IILM University",
+    date: "2025",
+    type: "achievement",
+    description:
+      "Developed and pitched a scalable technology business model to an expert jury panel.",
+    needsVerification: false,
+  },
+  {
     id: "gen-ai-101",
     title: "Gen AI 101",
     issuer: "FutureSkills Prime / NASSCOM IT-ITeS SSC",
@@ -30,11 +49,12 @@ export const certificates: Certificate[] = [
   },
   {
     id: "sih-internal-2026",
-    title: "Internal Smart India Hackathon (SIH) 2026",
+    title: "Smart India Hackathon (SIH) Participant",
     issuer: "IILM University / School of CSE&E",
-    date: "Sep 2026",
+    date: "2025 – 2026",
     type: "participation",
-    description: "Hackathon participation certificate.",
+    description:
+      "Collaborated in an agile team environment to engineer working software fixes for targeted problem statements.",
     needsVerification: false,
   },
   {

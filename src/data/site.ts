@@ -21,14 +21,14 @@ export const siteConfig: SiteConfig = {
   availabilityNote:
     "B.Tech CSE (AI & ML) · 2025–2029 (Expected)",
   aboutParagraph:
-    "I’m Mayank Jhajharia, currently pursuing B.Tech in Computer Science and Engineering with an AI & ML specialization at IILM University, Gurugram. I enjoy learning by building—turning ideas into prototypes, exploring software systems, and improving through experimentation, collaboration, and feedback. My interests include AI/ML, full-stack development, and creating technology that solves real problems.",
+    "Performance-driven B.Tech Computer Science student specializing in AI & ML at IILM University, Gurugram. I have hands-on engineering experience designing decoupled distributed microservices backends, unified API gateways, and asynchronous background worker nodes across Python, Java, and TypeScript ecosystems.",
   focusAreas: [
-    "AI / ML",
+    "AI & Search Engineering",
+    "Distributed Microservices",
     "Full-Stack Development",
-    "Backend Systems",
-    "Software Engineering",
-    "Product Prototyping",
+    "Backend Architecture",
+    "Async Worker Systems",
   ],
   currentlyExploring:
-    "Applied data-parsing workflows, TypeScript full-stack architecture with Next.js, and structured AI/ML evaluation.",
+    "High-dimensional vector embeddings, hybrid search (dense semantics + sparse token matrices), and Redis-backed Celery worker orchestration.",
 };
