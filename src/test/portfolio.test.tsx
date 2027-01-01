@@ -6,6 +6,7 @@ import { ProjectsSection } from "@/components/ProjectsSection";
 import { CertificatesSection } from "@/components/CertificatesSection";
 import { Navbar } from "@/components/Navbar";
 import { ContactSection } from "@/components/ContactSection";
+import { FoxAssistant } from "@/components/FoxAssistant";
 import NotFound from "@/app/not-found";
 
 describe("Portfolio data & privacy invariants", () => {
@@ -116,5 +117,32 @@ describe("Custom 404 page", () => {
       "href",
       "/"
     );
+  });
+});
+
+describe("FoxAssistant chatbot", () => {
+  it("greets visitors, answers quick prompts, and closes on Escape", async () => {
+    render(<FoxAssistant />);
+    expect(screen.getByText(/Hi! Ask me about Mayank/i)).toBeInTheDocument();
+
+    const openBtn = screen.getByRole("button", { name: /Open fox assistant/i });
+    fireEvent.click(openBtn);
+
+    const dialog = screen.getByRole("dialog", {
+      name: /Portfolio assistant chat/i,
+    });
+    expect(dialog).toBeInTheDocument();
+
+    fireEvent.click(within(dialog).getByRole("button", { name: "9AI Internship" }));
+    expect(
+      within(dialog).getByText(/Artificial Intelligence Intern at 9AI/i)
+    ).toBeInTheDocument();
+
+    fireEvent.keyDown(window, { key: "Escape" });
+    await waitFor(() => {
+      expect(
+        screen.queryByRole("dialog", { name: /Portfolio assistant chat/i })
+      ).not.toBeInTheDocument();
+    });
   });
 });

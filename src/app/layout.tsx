@@ -4,6 +4,7 @@ import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { MotionProvider } from "@/components/MotionPrimitives";
+import { FoxAssistant } from "@/components/FoxAssistant";
 import { siteConfig } from "@/data/site";
 
 const spaceGrotesk = Space_Grotesk({
@@ -79,6 +80,7 @@ export default function RootLayout({
               {children}
             </main>
             <Footer />
+            <FoxAssistant />
           </div>
         </MotionProvider>
       </body>

@@ -3,6 +3,119 @@
 import React, { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
+interface OrigamiFoxSvgProps {
+  width?: number;
+  height?: number;
+}
+
+export function OrigamiFoxSvg({
+  width = 92,
+  height = 84,
+}: OrigamiFoxSvgProps) {
+  const prefersReduced = useReducedMotion();
+
+  return (
+    <svg
+      width={width}
+      height={height}
+      viewBox="0 0 120 110"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      className="drop-shadow-md"
+    >
+      {/* Tail swaying gently in the wind */}
+      <motion.g
+        style={{ transformOrigin: "88px 86px" }}
+        animate={prefersReduced ? undefined : { rotate: [-4, 5, -4] }}
+        transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+      >
+        <polygon points="84,88 112,56 102,90" fill="#5C141E" />
+        <polygon points="104,65 112,56 108,72" fill="#FAF5EC" />
+      </motion.g>
+
+      {/* Body triangles (breathing) */}
+      <motion.g
+        style={{ transformOrigin: "60px 94px" }}
+        animate={prefersReduced ? undefined : { scaleY: [1, 1.025, 1] }}
+        transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
+      >
+        <polygon points="40,56 84,88 34,94" fill="#7A1C29" />
+        <polygon points="40,56 66,58 84,88" fill="#5C141E" />
+        <polygon points="34,94 56,94 46,68" fill="#FAF5EC" />
+      </motion.g>
+
+      {/* Head + Ears */}
+      <g>
+        {/* Left ear with subtle wind flutter */}
+        <motion.polygon
+          points="26,38 30,12 46,32"
+          fill="#5C141E"
+          style={{ transformOrigin: "34px 35px" }}
+          animate={prefersReduced ? undefined : { rotate: [-2, 3, -2] }}
+          transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <polygon points="30,34 32,19 42,32" fill="#F3DFE2" />
+
+        {/* Right ear */}
+        <motion.polygon
+          points="54,32 68,12 72,38"
+          fill="#7A1C29"
+          style={{ transformOrigin: "62px 35px" }}
+          animate={prefersReduced ? undefined : { rotate: [2, -3, 2] }}
+          transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <polygon points="58,32 66,19 68,34" fill="#F3DFE2" />
+
+        {/* Face triangles */}
+        <polygon points="24,38 50,30 49,64" fill="#7A1C29" />
+        <polygon points="74,38 50,30 49,64" fill="#5C141E" />
+        <polygon points="24,38 49,64 38,56" fill="#FAF5EC" />
+        <polygon points="74,38 49,64 60,56" fill="#F3ECE0" />
+
+        {/* Nose */}
+        <polygon points="46,60 52,60 49,65" fill="#1C1716" />
+
+        {/* Blinking dot eyes */}
+        <motion.ellipse
+          cx="40"
+          cy="46"
+          rx="2.3"
+          ry="2.5"
+          fill="#1C1716"
+          animate={
+            prefersReduced
+              ? undefined
+              : { scaleY: [1, 1, 0.1, 1, 1] }
+          }
+          transition={{
+            duration: 4,
+            times: [0, 0.46, 0.5, 0.54, 1],
+            repeat: Infinity,
+          }}
+        />
+        <motion.ellipse
+          cx="58"
+          cy="46"
+          rx="2.3"
+          ry="2.5"
+          fill="#1C1716"
+          animate={
+            prefersReduced
+              ? undefined
+              : { scaleY: [1, 1, 0.1, 1, 1] }
+          }
+          transition={{
+            duration: 4,
+            times: [0, 0.46, 0.5, 0.54, 1],
+            repeat: Infinity,
+          }}
+        />
+      </g>
+    </svg>
+  );
+}
+
 interface OrigamiFoxMascotProps {
   className?: string;
 }
@@ -41,104 +154,7 @@ export function OrigamiFoxMascot({ className = "" }: OrigamiFoxMascotProps) {
         }
         className="relative"
       >
-        <svg
-          width="92"
-          height="84"
-          viewBox="0 0 120 110"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true"
-          className="drop-shadow-md"
-        >
-          {/* Tail swaying gently in the wind */}
-          <motion.g
-            style={{ transformOrigin: "88px 86px" }}
-            animate={prefersReduced ? undefined : { rotate: [-4, 5, -4] }}
-            transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <polygon points="84,88 112,56 102,90" fill="#5C141E" />
-            <polygon points="104,65 112,56 108,72" fill="#FAF5EC" />
-          </motion.g>
-
-          {/* Body triangles (breathing) */}
-          <motion.g
-            style={{ transformOrigin: "60px 94px" }}
-            animate={prefersReduced ? undefined : { scaleY: [1, 1.025, 1] }}
-            transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <polygon points="40,56 84,88 34,94" fill="#7A1C29" />
-            <polygon points="40,56 66,58 84,88" fill="#5C141E" />
-            <polygon points="34,94 56,94 46,68" fill="#FAF5EC" />
-          </motion.g>
-
-          {/* Head + Ears */}
-          <g>
-            {/* Left ear with subtle wind flutter */}
-            <motion.polygon
-              points="26,38 30,12 46,32"
-              fill="#5C141E"
-              style={{ transformOrigin: "34px 35px" }}
-              animate={prefersReduced ? undefined : { rotate: [-2, 3, -2] }}
-              transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
-            />
-            <polygon points="30,34 32,19 42,32" fill="#F3DFE2" />
-
-            {/* Right ear */}
-            <motion.polygon
-              points="54,32 68,12 72,38"
-              fill="#7A1C29"
-              style={{ transformOrigin: "62px 35px" }}
-              animate={prefersReduced ? undefined : { rotate: [2, -3, 2] }}
-              transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
-            />
-            <polygon points="58,32 66,19 68,34" fill="#F3DFE2" />
-
-            {/* Face triangles */}
-            <polygon points="24,38 50,30 49,64" fill="#7A1C29" />
-            <polygon points="74,38 50,30 49,64" fill="#5C141E" />
-            <polygon points="24,38 49,64 38,56" fill="#FAF5EC" />
-            <polygon points="74,38 49,64 60,56" fill="#F3ECE0" />
-
-            {/* Nose */}
-            <polygon points="46,60 52,60 49,65" fill="#1C1716" />
-
-            {/* Blinking dot eyes */}
-            <motion.ellipse
-              cx="40"
-              cy="46"
-              rx="2.3"
-              ry="2.5"
-              fill="#1C1716"
-              animate={
-                prefersReduced
-                  ? undefined
-                  : { scaleY: [1, 1, 0.1, 1, 1] }
-              }
-              transition={{
-                duration: 4,
-                times: [0, 0.46, 0.5, 0.54, 1],
-                repeat: Infinity,
-              }}
-            />
-            <motion.ellipse
-              cx="58"
-              cy="46"
-              rx="2.3"
-              ry="2.5"
-              fill="#1C1716"
-              animate={
-                prefersReduced
-                  ? undefined
-                  : { scaleY: [1, 1, 0.1, 1, 1] }
-              }
-              transition={{
-                duration: 4,
-                times: [0, 0.46, 0.5, 0.54, 1],
-                repeat: Infinity,
-              }}
-            />
-          </g>
-        </svg>
+        <OrigamiFoxSvg />
       </motion.div>
 
       {/* Soft ground shadow */}
