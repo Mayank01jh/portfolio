@@ -10,7 +10,7 @@ import { skillGroups } from "@/data/skills";
 
 export default function ResumePage() {
   return (
-    <div className="mx-auto max-w-[900px] px-6 py-12 lg:py-16">
+    <div className="mx-auto max-w-[900px] px-6 py-12 lg:py-16 print:px-0 print:py-0">
       <div className="no-print mb-8 flex flex-wrap items-center justify-between gap-4">
         <Link
           href="/"
@@ -47,13 +47,18 @@ export default function ResumePage() {
         </div>
       </div>
 
-      <article className="flex flex-col gap-8 rounded-lg border border-border bg-surface-elevated p-8 sm:p-10">
-        <header className="border-b border-border pb-6">
+      <article className="flex flex-col gap-8 rounded-lg border border-border bg-surface-elevated p-8 sm:p-10 print:gap-5 print:border-0 print:bg-white print:p-0">
+        <header className="border-b border-border pb-6 print:pb-4">
           <h1 className="font-display text-3xl font-bold text-ink sm:text-4xl">
             {siteConfig.name}
           </h1>
           <p className="mt-1 text-base font-medium text-slate">
             {siteConfig.shortTitle} · {siteConfig.location}
+          </p>
+          <p className="mt-2 font-mono text-xs text-slate">
+            {siteConfig.emailVerified ? siteConfig.email : ""}
+            {siteConfig.githubVerified ? ` · ${siteConfig.githubUrl}` : ""}
+            {siteConfig.linkedinVerified ? ` · ${siteConfig.linkedinUrl}` : ""}
           </p>
           <p className="mt-3 text-sm leading-relaxed text-slate sm:text-base">
             {siteConfig.aboutParagraph}

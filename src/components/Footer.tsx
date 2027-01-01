@@ -4,7 +4,7 @@ import { ArrowUp } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="border-t border-border-strong bg-ink text-canvas">
+    <footer className="no-print border-t border-border-strong bg-ink text-canvas">
       <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-6 py-8">
         <div className="flex flex-col gap-1">
           <span className="font-display text-base font-semibold">

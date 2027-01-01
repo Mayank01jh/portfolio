@@ -41,7 +41,7 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-40 border-b border-border bg-canvas/95 backdrop-blur-xs transition-[height] duration-200 ${
+      className={`no-print sticky top-0 z-40 border-b border-border bg-canvas/95 backdrop-blur-xs transition-[height] duration-200 ${
         scrolled ? "h-14" : "h-16"
       }`}
     >
